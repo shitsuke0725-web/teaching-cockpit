@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>互動測驗｜第八課：海洋的殺手</title>
+<style>
+:root {
+  --ocean-50:  #e6f4f8;
+  --ocean-100: #b3e1f2;
+  --ocean-200: #80cde9;
+  --ocean-300: #4dbae0;
+  --ocean-400: #1aa6d6;
+  --ocean-500: #0088b5;
+  --ocean-600: #006b8f;
+  --ocean-700: #004e68;
+  --ocean-800: #003141;
+  --ocean-900: #00141a;
+  --coral:     #ff7e5f;
+  --sand:      #f4e4bc;
+  --foam:      #ffffff;
+  --danger:    #e74c3c;
+  --success:   #2ecc71;
+  --warn:      #f39c12;
+  --font-body: 'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(0,50,80,0.08);
+  --shadow-md: 0 4px 12px rgba(0,50,80,0.12);
+  --shadow-lg: 0 8px 24px rgba(0,50,80,0.18);
+  --ease-out: cubic-bezier(0.25,0.46,0.45,0.94);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; }
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, #e6f4f8 0%, #b3e1f2 40%, #80cde9 100%);
+  color: var(--ocean-900);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── 登入畫面 ── */
+.screen { display: none; }
+.screen.active { display: flex; }
+
+#login-screen {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+.login-card {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  padding: 48px 40px;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(0,136,181,0.15);
+  text-align: center;
+}
+.login-card h1 {
+  font-size: 28px; font-weight: 800; color: var(--ocean-800);
+  margin-bottom: 8px;
+}
+.login-card .subtitle {
+  font-size: 15px; color: var(--ocean-600); margin-bottom: 32px;
+}
+.login-card .icon {
+  font-size: 56px; margin-bottom: 16px;
+}
+.form-group {
+  text-align: left; margin-bottom: 20px;
+}
+.form-group label {
+  display: block; font-size: 14px; font-weight: 700;
+  color: var(--ocean-700); margin-bottom: 6px;
+}
+.form-group select,
+.form-group input {
+  width: 100%; padding: 12px 16px;
+  border: 2px solid var(--ocean-200);
+  border-radius: var(--radius-sm);
+  font-size: 16px; font-family: var(--font-body);
+  color: var(--ocean-800);
+  background: rgba(255,255,255,0.8);
+  transition: border-color 0.2s;
+}
+.form-group select:focus,
+.form-group input:focus {
+  outline: none; border-color: var(--ocean-400);
+}
+.btn-start {
+  width: 100%; padding: 14px;
+  border: none; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--ocean-400), var(--ocean-600));
+  color: #fff; font-size: 18px; font-weight: 700;
+  cursor: pointer; transition: all 0.3s var(--ease-out);
+  margin-top: 8px;
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-start:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ── 測驗畫面 ── */
+#quiz-screen {
+  flex-direction: column;
+  min-height: 100vh;
+}
+.quiz-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,136,181,0.15);
+  padding: 16px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+}
+.quiz-header .quiz-title {
+  font-size: 16px; font-weight: 700; color: var(--ocean-800);
+}
+.quiz-header .quiz-info {
+  font-size: 14px; color: var(--ocean-600); font-weight: 600;
+}
+.progress-bar {
+  height: 6px; background: var(--ocean-100);
+  border-radius: 3px; margin: 0 24px;
+  overflow: hidden;
+}
+.progress-bar .progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--ocean-400), var(--ocean-600));
+  border-radius: 3px; transition: width 0.4s var(--ease-out);
+}
+.quiz-body {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.quiz-card {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  max-width: 680px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(0,136,181,0.12);
+}
+.quiz-level-badge {
+  display: inline-block;
+  padding: 4px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 700;
+  margin-bottom: 16px;
+}
+.quiz-level-badge.memory { background: #e8f5e9; color: #2e7d32; }
+.quiz-level-badge.understanding { background: #e3f2fd; color: #1565c0; }
+.quiz-level-badge.application { background: #fff3e0; color: #e65100; }
+.quiz-level-badge.analysis { background: #fce4ec; color: #c62828; }
+
+.quiz-question {
+  font-size: 18px; font-weight: 700; color: var(--ocean-800);
+  line-height: 1.7; margin-bottom: 24px;
+}
+.quiz-hint {
+  font-size: 13px; color: var(--ocean-500);
+  font-style: italic; margin-bottom: 20px;
+  padding: 8px 14px; background: rgba(0,136,181,0.05);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--ocean-300);
+}
+.options-list {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.option-btn {
+  width: 100%; padding: 16px 20px;
+  border: 2px solid rgba(0,136,181,0.2);
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.7);
+  font-size: 16px; font-family: var(--font-body);
+  color: var(--ocean-800); text-align: left;
+  cursor: pointer; transition: all 0.2s var(--ease-out);
+  display: flex; align-items: flex-start; gap: 12px;
+  line-height: 1.5;
+}
+.option-btn:hover:not(.disabled) {
+  border-color: var(--ocean-400);
+  background: rgba(0,136,181,0.05);
+  transform: translateX(4px);
+}
+.option-btn .opt-letter {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--ocean-100); color: var(--ocean-700);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 800; flex-shrink: 0;
+}
+.option-btn.correct {
+  border-color: var(--success); background: rgba(46,204,113,0.1);
+}
+.option-btn.correct .opt-letter { background: var(--success); color: #fff; }
+.option-btn.wrong {
+  border-color: var(--danger); background: rgba(231,76,60,0.1);
+}
+.option-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+.option-btn.disabled { pointer-events: none; opacity: 0.7; }
+.option-btn.correct.disabled { opacity: 1; }
+
+.answer-feedback {
+  margin-top: 20px; padding: 16px 20px;
+  border-radius: var(--radius-md);
+  font-size: 15px; line-height: 1.6;
+  display: none;
+}
+.answer-feedback.show { display: block; }
+.answer-feedback.correct {
+  background: rgba(46,204,113,0.1); border-left: 4px solid var(--success);
+  color: #1b7a3d;
+}
+.answer-feedback.wrong {
+  background: rgba(231,76,60,0.1); border-left: 4px solid var(--danger);
+  color: #a93226;
+}
+
+.btn-next {
+  display: none; margin-top: 20px;
+  padding: 12px 32px; border: none;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--ocean-400), var(--ocean-600));
+  color: #fff; font-size: 16px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+}
+.btn-next.show { display: inline-block; }
+.btn-next:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* ── 結果畫面 ── */
+#result-screen {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 40px 24px;
+}
+.result-card {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  padding: 48px 40px;
+  max-width: 680px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(0,136,181,0.12);
+  text-align: center;
+}
+.result-card .result-icon { font-size: 64px; margin-bottom: 16px; }
+.result-card h2 {
+  font-size: 28px; font-weight: 800; color: var(--ocean-800);
+  margin-bottom: 8px;
+}
+.result-card .result-subtitle {
+  font-size: 16px; color: var(--ocean-600); margin-bottom: 32px;
+}
+.score-display {
+  display: flex; justify-content: center; gap: 32px;
+  margin-bottom: 32px; flex-wrap: wrap;
+}
+.score-item {
+  text-align: center;
+}
+.score-item .score-number {
+  font-size: 48px; font-weight: 900; color: var(--ocean-700);
+  line-height: 1;
+}
+.score-item .score-label {
+  font-size: 13px; color: var(--ocean-500); font-weight: 600;
+  margin-top: 4px;
+}
+.level-breakdown {
+  text-align: left; margin: 24px 0;
+}
+.level-breakdown h3 {
+  font-size: 16px; font-weight: 700; color: var(--ocean-800);
+  margin-bottom: 12px; padding-left: 12px;
+  border-left: 4px solid var(--ocean-400);
+}
+.level-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid rgba(0,136,181,0.08);
+}
+.level-row .level-name {
+  width: 80px; font-size: 14px; font-weight: 600; color: var(--ocean-700);
+}
+.level-row .level-bar {
+  flex: 1; height: 10px; background: var(--ocean-100);
+  border-radius: 5px; overflow: hidden;
+}
+.level-row .level-bar-fill {
+  height: 100%; border-radius: 5px;
+  transition: width 0.8s var(--ease-out);
+}
+.level-row .level-bar-fill.memory { background: #4caf50; }
+.level-row .level-bar-fill.understanding { background: #2196f3; }
+.level-row .level-bar-fill.application { background: #ff9800; }
+.level-row .level-bar-fill.analysis { background: #e91e63; }
+.level-row .level-pct {
+  width: 50px; text-align: right; font-size: 14px;
+  font-weight: 700; color: var(--ocean-700);
+}
+
+.wrong-section {
+  text-align: left; margin-top: 24px;
+}
+.wrong-section h3 {
+  font-size: 16px; font-weight: 700; color: var(--danger);
+  margin-bottom: 12px; padding-left: 12px;
+  border-left: 4px solid var(--danger);
+}
+.wrong-item {
+  background: rgba(231,76,60,0.05);
+  border: 1px solid rgba(231,76,60,0.15);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 12px;
+}
+.wrong-item .wrong-q {
+  font-size: 15px; font-weight: 600; color: var(--ocean-800);
+  margin-bottom: 8px;
+}
+.wrong-item .wrong-answer {
+  font-size: 13px; color: var(--danger); margin-bottom: 4px;
+}
+.wrong-item .correct-answer {
+  font-size: 13px; color: var(--success); margin-bottom: 4px;
+}
+.wrong-item .rationale {
+  font-size: 13px; color: var(--ocean-600);
+  padding-top: 8px; border-top: 1px solid rgba(0,136,181,0.1);
+  line-height: 1.6;
+}
+
+.btn-retry {
+  margin-top: 24px;
+  padding: 14px 40px; border: none;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--ocean-400), var(--ocean-600));
+  color: #fff; font-size: 18px; font-weight: 700;
+  cursor: pointer; transition: all 0.3s var(--ease-out);
+}
+.btn-retry:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+@media (max-width: 600px) {
+  .login-card { padding: 32px 24px; }
+  .quiz-card { padding: 24px 20px; }
+  .result-card { padding: 32px 24px; }
+  .quiz-question { font-size: 16px; }
+  .option-btn { padding: 12px 16px; font-size: 15px; }
+  .score-display { gap: 20px; }
+  .score-item .score-number { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 登入畫面 -->
+<div class="screen active" id="login-screen">
+  <div class="login-card">
+    <div class="icon">🌊</div>
+    <h1>第八課：海洋的殺手</h1>
+    <p class="subtitle">互動測驗 — 共 12 題</p>
+    <div class="form-group">
+      <label for="seat-number">座號</label>
+      <select id="seat-number">
+        <option value="">請選擇座號</option>
+        <option value="1">1</option><option value="2">2</option>
+        <option value="3">3</option><option value="4">4</option>
+        <option value="5">5</option><option value="6">6</option>
+        <option value="7">7</option><option value="8">8</option>
+        <option value="9">9</option><option value="10">10</option>
+        <option value="11">11</option><option value="12">12</option>
+        <option value="13">13</option><option value="14">14</option>
+        <option value="15">15</option><option value="16">16</option>
+        <option value="17">17</option><option value="18">18</option>
+        <option value="19">19</option><option value="20">20</option>
+        <option value="21">21</option><option value="22">22</option>
+        <option value="23">23</option><option value="24">24</option>
+        <option value="25">25</option><option value="26">26</option>
+        <option value="27">27</option><option value="28">28</option>
+        <option value="29">29</option><option value="30">30</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="student-name">姓名</label>
+      <input type="text" id="student-name" placeholder="請輸入姓名" maxlength="20" />
+    </div>
+    <button class="btn-start" id="btn-start" onclick="startQuiz()">開始測驗</button>
+  </div>
+</div>
+
+<!-- 測驗畫面 -->
+<div class="screen" id="quiz-screen">
+  <div class="quiz-header">
+    <div class="quiz-title">📝 海洋的殺手 — 互動測驗</div>
+    <div class="quiz-info" id="quiz-progress">第 1 / 12 題</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  <div class="quiz-body">
+    <div class="quiz-card" id="quiz-card">
+      <!-- 動態填入 -->
+    </div>
+  </div>
+</div>
+
+<!-- 結果畫面 -->
+<div class="screen" id="result-screen">
+  <div class="result-card" id="result-card">
+    <!-- 動態填入 -->
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   測驗題資料（內嵌）
+   ═══════════════════════════════════════ */
+const QUIZ_DATA = {
+  "title": "海洋塑膠測驗",
+  "questions": [
+    {
+      "question": "根據課文內容，南太平洋的無人島「亨德孫島」雖然面貌如世外桃源，實際上卻累積了多少公噸的各國塑膠垃圾？",
+      "answerOptions": [
+        {"text": "18 公噸", "isCorrect": true, "rationale": "課文第一段明確指出，這座面積僅 37 平方公里的無人小島，累積了 18 公噸的塑膠垃圾。"},
+        {"text": "37 公噸", "isCorrect": false, "rationale": "這個數字代表的是亨德孫島的面積（平方公里），而非垃圾重量。"},
+        {"text": "1100 公噸", "isCorrect": false, "rationale": "課文提到的數據是每年約有 1100 萬公噸塑膠流入海洋，而非該島的累積量。"},
+        {"text": "3 萬公噸", "isCorrect": false, "rationale": "這個數字與 1992 年落海的黃色小鴨數量（約 3 萬隻）較為接近，並非垃圾噸數。"}
+      ],
+      "hint": "這個數字在課文開頭介紹島嶼現況時被提到。",
+      "bloomLevel": "記憶"
+    },
+    {
+      "question": "西元 1992 年發生的哪一個事件，幫助科學家解答了塑膠垃圾如何漂流到世界各地的謎團？",
+      "answerOptions": [
+        {"text": "貨輪風暴導致三萬隻「黃色小鴨」落海", "isCorrect": true, "rationale": "這起事件讓科學家觀察到塑膠小鴨隨洋流漂流的路徑，進而理解垃圾如何擴散至全球。"},
+        {"text": "馬里亞納海溝發現「塑膠鉤蝦」", "isCorrect": false, "rationale": "這是分析塑膠影響層面的發現，並非用來解答垃圾漂流來源與路徑的最初事件。"},
+        {"text": "聯合國正式提出「塑戰塑決」口號", "isCorrect": false, "rationale": "這是 2018 年提出的解決方案與行動呼籲，與 1992 年的調查發現無關。"},
+        {"text": "各國民間團體自發性舉辦淨灘活動", "isCorrect": false, "rationale": "淨灘是針對已產生垃圾的補救行動，而非用來研究全球洋流傳遞垃圾的科學事理。"}
+      ],
+      "hint": "這是一群在海上漂流了許久的「塑膠旅客」。",
+      "bloomLevel": "記憶"
+    },
+    {
+      "question": "根據課文，塑膠在海洋中受到日照與風浪拍打後，會分解成什麼物質？",
+      "answerOptions": [
+        {"text": "塑膠微粒", "isCorrect": true, "rationale": "課文第三段提到塑膠會分解成極小塊狀、細絲或球體狀的塑膠微粒，進而被生物吸入。"},
+        {"text": "有機營養鹽", "isCorrect": false, "rationale": "塑膠是非生物可降解的人造物，分解後仍是塑膠物質，不會變成對生態有益的營養鹽。"},
+        {"text": "純淨的懸浮物", "isCorrect": false, "rationale": "分解後的塑膠會釋放毒素並吸附汙染物與細菌，成為「更毒」的懸浮物而非純淨物。"},
+        {"text": "天然珊瑚砂", "isCorrect": false, "rationale": "珊瑚砂是由生物遺骸或岩石碎屑組成，塑膠分解物與之本質完全不同。"}
+      ],
+      "hint": "這是一種幾乎看不見、極其微小的塑膠型態。",
+      "bloomLevel": "記憶"
+    },
+    {
+      "question": "課文將塑膠形容為「海洋的殺手」，其主要原因不包括下列哪一項？",
+      "answerOptions": [
+        {"text": "塑膠會改變海水鹽度導致生物大量死亡", "isCorrect": true, "rationale": "課文中並未提到塑膠會改變海水鹽度，其主要危害在於誤食、纏繞與毒素累積。"},
+        {"text": "塑膠易釋放有毒物質並吸附汙染物", "isCorrect": false, "rationale": "這是課文分析影響時明確提到的化學危害特性。"},
+        {"text": "塑膠難以在環境中自然分解", "isCorrect": false, "rationale": "課文指出其便宜耐用但難以分解，是造成全球災難的主因之一。"},
+        {"text": "塑膠微粒會進入食物鏈形成塑膠生物圈", "isCorrect": false, "rationale": "這說明了塑膠如何從微小層面逐步威脅整個海洋生態系統。"}
+      ],
+      "hint": "請找出課文中沒有提到的物理或化學變化。",
+      "bloomLevel": "理解"
+    },
+    {
+      "question": "關於「海洋塑膠生物圈」的描述，下列哪一個理解是正確的？",
+      "answerOptions": [
+        {"text": "透過「大魚吃小魚」的食物鏈，使塑膠影響整個生態系", "isCorrect": true, "rationale": "課文描述浮游生物攝食微粒後，毒素經由食物鏈傳遞，讓整體系統受到汙染。"},
+        {"text": "這是一個專門為了保護海洋生物而人造的避風港", "isCorrect": false, "rationale": "課文使用「駭人」一詞形容此現象，顯示這是一個嚴重的生態威脅而非保護區。"},
+        {"text": "只有生活在海面的生物會受到塑膠的影響", "isCorrect": false, "rationale": "課文提到從海岸到深海（如馬里亞納海溝）的生物都無一倖免。"},
+        {"text": "只要不吃海鮮，人類就不會受到這個生物圈的威脅", "isCorrect": false, "rationale": "課文末尾的反問句暗示人類與生態息息相關，塑膠危害最終會回饋到人類身上。"}
+      ],
+      "hint": "請思考塑膠如何在不同等級的生物之間傳遞。",
+      "bloomLevel": "理解"
+    },
+    {
+      "question": "作者在文中提到「在海邊隨手撿起的可曾想過，大口吃著美味海鮮時，到底吃進了什麼？」，這句話的主要目的是什麼？",
+      "answerOptions": [
+        {"text": "引發讀者省思人類行為與環境的緊密關聯", "isCorrect": true, "rationale": "透過與生活經驗（吃海鮮）連結，提醒讀者環境汙染最終會影響人類健康。"},
+        {"text": "抱怨現在的海鮮價格太過昂貴", "isCorrect": false, "rationale": "文中討論的是環境安全與生態事理，並非討論市場經濟或物價。"},
+        {"text": "介紹各類海鮮的烹飪與攝食方法", "isCorrect": false, "rationale": "這是一篇事理說明文，目的在傳遞科學知識與環保意識，而非美食導覽。"},
+        {"text": "警告讀者完全不要攝取任何海鮮產品", "isCorrect": false, "rationale": "作者是藉此警示塑膠汙染的嚴重性，重點在於推動「減塑」而非抵制所有海味。"}
+      ],
+      "hint": "這是一種運用提問來引發讀者思考的寫作手法。",
+      "bloomLevel": "理解"
+    },
+    {
+      "question": "如果小明想要在學校實踐課文建議的「源頭減塑」，下列哪一種做法最符合這個概念？",
+      "answerOptions": [
+        {"text": "自備環保餐具，減少使用一次性餐具", "isCorrect": true, "rationale": "「源頭」指的是減少垃圾產生的起點，自備餐具能直接避免廢棄物產生。"},
+        {"text": "在校園垃圾桶旁邊加裝更多的回收箱", "isCorrect": false, "rationale": "這屬於垃圾產出後的「處理」而非「源頭減量」。"},
+        {"text": "購買塑膠包裝更厚、更耐用的瓶裝水", "isCorrect": false, "rationale": "只要是一次性使用的塑膠，即便材質較厚，最終仍會變成難以分解的垃圾。"},
+        {"text": "每天放學後到附近的海灘撿拾垃圾", "isCorrect": false, "rationale": "淨灘是重要的修復行動，但並非從源頭阻止垃圾生成的「根本之道」。"}
+      ],
+      "hint": "「源頭」代表在問題發生之前就先阻止它。",
+      "bloomLevel": "應用"
+    },
+    {
+      "question": "根據「十大海洋廢棄物統計」圖表，塑膠製品佔了絕大多數。針對此現象，下列哪項具體行動對於減少這類垃圾最有直接幫助？",
+      "answerOptions": [
+        {"text": "購物時自備提袋，避免使用塑膠袋", "isCorrect": true, "rationale": "圖表中提到了大量塑膠製品（如提袋、瓶蓋），自備提袋能直接對應減量目標。"},
+        {"text": "學習游泳，到深海將塑膠大軍搬上岸", "isCorrect": false, "rationale": "課文指出深海已被占領，人類體能無法將深海垃圾全部搬移，且此做法並非預防措施。"},
+        {"text": "大量購買玻璃瓶裝飲料並隨意丟棄", "isCorrect": false, "rationale": "隨意丟棄任何材質的容器都會造成環境負擔，且玻璃瓶也是統計表中的廢棄物之一。"},
+        {"text": "將吸管剪碎後再丟入大海，使其不被發現", "isCorrect": false, "rationale": "剪碎後的塑膠會變成危害更大的「塑膠微粒」，更容易進入生物體內。"}
+      ],
+      "hint": "思考哪種方式能減少統計圖表中名列前茅的廢棄物。",
+      "bloomLevel": "應用"
+    },
+    {
+      "question": "課文提到聯合國在 2018 年提出「塑戰塑決」口號。若要將此口號應用於日常消費決策，我們應優先考慮什麼？",
+      "answerOptions": [
+        {"text": "選擇無塑膠包裝或可重複利用的產品", "isCorrect": true, "rationale": "這符合「減塑、限塑」的原則，從消費行為端進行改變以達成永續目標。"},
+        {"text": "購買打折促銷的塑膠拋棄式生活用品", "isCorrect": false, "rationale": "過度消費拋棄式用品會加速資源耗損並產生更多海洋垃圾。"},
+        {"text": "只選擇在洋流「高速公路」附近的商店購物", "isCorrect": false, "rationale": "購物地點與減少塑膠危害無關，重點在於所購買產品的材質與用途。"},
+        {"text": "將家中的塑膠用品全部換成昂貴的裝飾品", "isCorrect": false, "rationale": "這只是改變了塑膠在家中的型態，並未真正落實減少塑膠使用的核心價值。"}
+      ],
+      "hint": "「戰」與「決」展現了對抗塑膠汙染的決心與具體行動。",
+      "bloomLevel": "應用"
+    },
+    {
+      "question": "本課作為一篇「事理說明文」，其文章結構的邏輯順序為何？",
+      "answerOptions": [
+        {"text": "發現問題 → 探究成因 → 分析影響 → 獲得結論", "isCorrect": true, "rationale": "這是典型的科學事理探究流程，從無人島現象出發，分析後推導至減塑結論。"},
+        {"text": "故事起源 → 角色介紹 → 劇情高潮 → 快樂結局", "isCorrect": false, "rationale": "這是文學性「記敘文」的結構，並非科學性的「說明文」架構。"},
+        {"text": "提出論點 → 舉出反例 → 情感抒發 → 號召連署", "isCorrect": false, "rationale": "說明文強調客觀事實與數據，而非以情感抒發或政治號召為核心結構。"},
+        {"text": "地理位置 → 歷史背景 → 英雄事蹟 → 遺址導覽", "isCorrect": false, "rationale": "課文雖提到地點，但主旨是解析塑膠汙染的原理與影響，並非遊記或歷史記載。"}
+      ],
+      "hint": "請回想「學習地圖三」中提到的探究四步驟。",
+      "bloomLevel": "分析"
+    },
+    {
+      "question": "作者在文中運用「如高速公路的洋流」來描述海水流動。這種「打比方」的手法在說明文中有何作用？",
+      "answerOptions": [
+        {"text": "將抽象或陌生的科學原理變得具體且易於理解", "isCorrect": true, "rationale": "將複雜的洋流環流比喻為大眾熟悉的公路，能有效傳遞垃圾如何「快速傳遞」的概念。"},
+        {"text": "增加文章的趣味性，讓讀者覺得洋流是可以開車的地方", "isCorrect": false, "rationale": "比喻是為了說明事理而非誤導讀者，洋流並非真的路面。"},
+        {"text": "說明海洋垃圾的漂流速度真的和賽車一樣快", "isCorrect": false, "rationale": "這是一種誇張的聯想，公路比喻主要強調其「固定路徑」與「連通性」而非絕對速度。"},
+        {"text": "為了填補字數，讓文章看起來更有層次感", "isCorrect": false, "rationale": "說明文的用詞要求客觀準確，每一種修辭手法都有其解釋事理的功能，而非單純填補空間。"}
+      ],
+      "hint": "想想看，為什麼要把大海裡的流動跟我們平常走的路做類比？",
+      "bloomLevel": "分析"
+    },
+    {
+      "question": "課文中使用了遞進句型：「不只是海面漂流著塑膠垃圾，連深海也被塑膠大軍占領。」這句話在邏輯上想要傳達什麼訊息？",
+      "answerOptions": [
+        {"text": "強調塑膠汙染的範圍已經從表層擴展到意想不到的深度", "isCorrect": true, "rationale": "遞進句型是為了呈現程度的加深，顯示汙染無孔不入的嚴重性。"},
+        {"text": "說明深海的垃圾比海面的垃圾更有價值", "isCorrect": false, "rationale": "文中並未比較垃圾的價值，重點在於汙染的全面性。"},
+        {"text": "暗示深海生物比海面生物更喜歡塑膠垃圾", "isCorrect": false, "rationale": "「占領」一詞帶有負面侵略意味，說明這對生物來說是災害而非喜好。"},
+        {"text": "告訴讀者垃圾會先在深海堆積，最後才浮到海面", "isCorrect": false, "rationale": "根據洋流事理，垃圾通常是先在海面漂流，再因物理作用沉入深海或分解。"}
+      ],
+      "hint": "注意「不只是……連……」這種語法如何讓意思更進一層。",
+      "bloomLevel": "分析"
+    }
+  ]
+};
+
+/* ═══════════════════════════════════════
+   測驗邏輯
+   ═══════════════════════════════════════ */
+const LEVEL_NAMES = ['記憶', '理解', '應用', '分析'];
+const LEVEL_CLASSES = { '記憶': 'memory', '理解': 'understanding', '應用': 'application', '分析': 'analysis' };
+const LEVEL_COLORS = { '記憶': '#4caf50', '理解': '#2196f3', '應用': '#ff9800', '分析': '#e91e63' };
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+let currentQuestion = 0;
+let answers = [];
+let studentName = '';
+let studentSeat = '';
+
+function startQuiz() {
+  const seatEl = document.getElementById('seat-number');
+  const nameEl = document.getElementById('student-name');
+  studentSeat = seatEl.value;
+  studentName = nameEl.value.trim();
+  if (!studentSeat || !studentName) {
+    seatEl.style.borderColor = studentSeat ? '' : 'var(--danger)';
+    nameEl.style.borderColor = studentName ? '' : 'var(--danger)';
+    return;
+  }
+  currentQuestion = 0;
+  answers = [];
+  showScreen('quiz-screen');
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function shuffleArray(array) {
+  const arr = array.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function renderQuestion() {
+  const q = QUIZ_DATA.questions[currentQuestion];
+  const total = QUIZ_DATA.questions.length;
+  const level = q.bloomLevel;
+  const levelClass = LEVEL_CLASSES[level] || 'memory';
+
+  document.getElementById('quiz-progress').textContent = `第 ${currentQuestion + 1} / ${total} 題`;
+  document.getElementById('progress-fill').style.width = ((currentQuestion + 1) / total * 100) + '%';
+
+  // Shuffle options for this question
+  q.shuffledOptions = shuffleArray(q.answerOptions);
+
+  let optionsHtml = '';
+  q.shuffledOptions.forEach((opt, i) => {
+    optionsHtml += `
+      <button class="option-btn" onclick="selectAnswer(${i})" id="opt-${i}">
+        <span class="opt-letter">${LETTERS[i]}</span>
+        <span>${opt.text}</span>
+      </button>`;
+  });
+
+  document.getElementById('quiz-card').innerHTML = `
+    <div class="quiz-level-badge ${levelClass}">${level}</div>
+    <div class="quiz-question">${q.question}</div>
+    <div class="quiz-hint">💡 提示：${q.hint}</div>
+    <div class="options-list">${optionsHtml}</div>
+    <div class="answer-feedback" id="answer-feedback"></div>
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()">
+      ${currentQuestion < total - 1 ? '下一題 →' : '查看結果'}
+    </button>`;
+}
+
+function selectAnswer(index) {
+  const q = QUIZ_DATA.questions[currentQuestion];
+  const options = q.shuffledOptions || q.answerOptions;
+  const correctIndex = options.findIndex(o => o.isCorrect);
+  const isCorrect = options[index].isCorrect;
+
+  // Disable all options
+  document.querySelectorAll('.option-btn').forEach((btn, i) => {
+    btn.classList.add('disabled');
+    if (i === correctIndex) btn.classList.add('correct');
+    if (i === index && !isCorrect) btn.classList.add('wrong');
+  });
+
+  // Show feedback
+  const feedback = document.getElementById('answer-feedback');
+  const opts = q.shuffledOptions || q.answerOptions;
+  const selectedOpt = opts[index];
+  const correctOpt = opts[correctIndex];
+  if (isCorrect) {
+    feedback.className = 'answer-feedback show correct';
+    feedback.innerHTML = `✅ 答對了！${correctOpt.rationale}`;
+  } else {
+    feedback.className = 'answer-feedback show wrong';
+    feedback.innerHTML = `❌ 答錯了！正確答案是 ${LETTERS[correctIndex]}. ${correctOpt.text}<br><br>${correctOpt.rationale}`;
+  }
+
+  // Record answer
+  answers.push({
+    questionIndex: currentQuestion,
+    selectedIndex: index,
+    isCorrect: isCorrect,
+    bloomLevel: q.bloomLevel
+  });
+
+  // Show next button
+  document.getElementById('btn-next').classList.add('show');
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  if (currentQuestion >= QUIZ_DATA.questions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  showScreen('result-screen');
+
+  const total = QUIZ_DATA.questions.length;
+  const correctCount = answers.filter(a => a.isCorrect).length;
+  const score = Math.round((correctCount / total) * 100);
+
+  // Calculate per-level stats
+  const levelStats = {};
+  LEVEL_NAMES.forEach(name => { levelStats[name] = { correct: 0, total: 0 }; });
+  answers.forEach(a => {
+    const level = a.bloomLevel;
+    if (levelStats[level]) {
+      levelStats[level].total++;
+      if (a.isCorrect) levelStats[level].correct++;
+    }
+  });
+
+  // Determine result icon and message
+  let icon, msg;
+  if (score >= 90) { icon = '🏆'; msg = '太棒了！你是海洋守護達人！'; }
+  else if (score >= 70) { icon = '🌟'; msg = '很不錯！繼續加油！'; }
+  else if (score >= 50) { icon = '💪'; msg = '還不錯，再多複習一下會更好！'; }
+  else { icon = '📖'; msg = '加油！多閱讀課文再試一次！'; }
+
+  // Build level breakdown HTML
+  let levelHtml = '';
+  LEVEL_NAMES.forEach(name => {
+    const stat = levelStats[name];
+    const pct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+    const cssClass = LEVEL_CLASSES[name];
+    levelHtml += `
+      <div class="level-row">
+        <div class="level-name">${name}</div>
+        <div class="level-bar"><div class="level-bar-fill ${cssClass}" style="width:${pct}%"></div></div>
+        <div class="level-pct">${pct}%</div>
+      </div>`;
+  });
+
+  // Build wrong answers HTML
+  let wrongHtml = '';
+  const wrongAnswers = answers.filter(a => !a.isCorrect);
+  if (wrongAnswers.length > 0) {
+    wrongHtml = '<div class="wrong-section"><h3>❌ 錯題解析</h3>';
+    wrongAnswers.forEach(a => {
+      const q = QUIZ_DATA.questions[a.questionIndex];
+      const opts = q.shuffledOptions || q.answerOptions;
+      const correctIndex = opts.findIndex(o => o.isCorrect);
+      const correctOpt = opts[correctIndex];
+      const selectedOpt = opts[a.selectedIndex];
+      wrongHtml += `
+        <div class="wrong-item">
+          <div class="wrong-q">${a.questionIndex + 1}. ${q.question}</div>
+          <div class="wrong-answer">你的答案：${LETTERS[a.selectedIndex]}. ${selectedOpt.text}</div>
+          <div class="correct-answer">正確答案：${LETTERS[correctIndex]}. ${correctOpt.text}</div>
+          <div class="rationale">${correctOpt.rationale}</div>
+        </div>`;
+    });
+    wrongHtml += '</div>';
+  }
+
+  document.getElementById('result-card').innerHTML = `
+    <div class="result-icon">${icon}</div>
+    <h2>${msg}</h2>
+    <p class="result-subtitle">${studentSeat} 號 ${studentName} 的測驗結果</p>
+    <div class="score-display">
+      <div class="score-item">
+        <div class="score-number">${score}</div>
+        <div class="score-label">總分</div>
+      </div>
+      <div class="score-item">
+        <div class="score-number">${correctCount}/${total}</div>
+        <div class="score-label">答對題數</div>
+      </div>
+    </div>
+    <div class="level-breakdown">
+      <h3>📊 各認知層次正確率</h3>
+      ${levelHtml}
+    </div>
+    ${wrongHtml}
+    <button class="btn-retry" onclick="retryQuiz()">🔄 再測一次</button>`;
+}
+
+function retryQuiz() {
+  currentQuestion = 0;
+  answers = [];
+  showScreen('login-screen');
+  document.getElementById('seat-number').value = '';
+  document.getElementById('student-name').value = '';
+  document.getElementById('seat-number').style.borderColor = '';
+  document.getElementById('student-name').style.borderColor = '';
+}
+
+// Enable start button when both fields are filled
+document.getElementById('seat-number').addEventListener('change', validateStart);
+document.getElementById('student-name').addEventListener('input', validateStart);
+
+function validateStart() {
+  const seat = document.getElementById('seat-number').value;
+  const name = document.getElementById('student-name').value.trim();
+  document.getElementById('btn-start').disabled = !(seat && name);
+}
+</script>
+</body>
+</html>
