@@ -1,0 +1,145 @@
+{
+  "root": "備課包：單元一 對抗惡視力（眼睛視茫茫＋護眼小專家）",
+  "children": [
+    {
+      "name": "📑 教學簡報",
+      "children": [
+        {
+          "name": "11501 G3 HPE L1-授課簡報.pdf",
+          "size": "29.7MB",
+          "format": "pdf"
+        }
+      ]
+    },
+    {
+      "name": "🎧 音訊資源",
+      "children": [
+        {
+          "name": "11501 G3 HPE L1-音訊總覽.m4a",
+          "size": "39.6MB",
+          "format": "m4a"
+        }
+      ]
+    },
+    {
+      "name": "📊 視覺素材",
+      "children": [
+        {
+          "name": "11501 G3 HPE L1-護眼六招.png",
+          "size": "5.0MB",
+          "format": "png"
+        },
+        {
+          "name": "11501 G3 HPE L1-近視成因與危險.png",
+          "size": "5.1MB",
+          "format": "png"
+        },
+        {
+          "name": "11501 G3 HPE L1-近視對生活的影響.png",
+          "size": "5.4MB",
+          "format": "png"
+        }
+      ]
+    },
+    {
+      "name": "🎬 影片資源",
+      "children": [
+        {
+          "name": "11501 G3 HPE L1-學生自學影片.mp4",
+          "size": "44.6MB",
+          "format": "mp4"
+        }
+      ]
+    },
+    {
+      "name": "🧠 結構化資料",
+      "children": [
+        {
+          "name": "11501 G3 HPE L1-記憶層次測驗.json",
+          "size": "9.7KB",
+          "format": "json"
+        },
+        {
+          "name": "11501 G3 HPE L1-理解層次測驗.json",
+          "size": "12.1KB",
+          "format": "json"
+        },
+        {
+          "name": "11501 G3 HPE L1-應用層次測驗.json",
+          "size": "12.1KB",
+          "format": "json"
+        },
+        {
+          "name": "11501 G3 HPE L1-分析層次測驗.json",
+          "size": "13.6KB",
+          "format": "json"
+        },
+        {
+          "name": "11501 G3 HPE L1-分析層次測驗.csv",
+          "size": "5.9KB",
+          "format": "csv"
+        },
+        {
+          "name": "11501 G3 HPE L1-應用層次測驗.csv",
+          "size": "4.2KB",
+          "format": "csv"
+        },
+        {
+          "name": "11501 G3 HPE L1-理解層次測驗.csv",
+          "size": "5.2KB",
+          "format": "csv"
+        },
+        {
+          "name": "11501 G3 HPE L1-記憶層次測驗.csv",
+          "size": "2.6KB",
+          "format": "csv"
+        }
+      ]
+    },
+    {
+      "name": "📝 教師參考",
+      "children": [
+        {
+          "name": "11501 G3 HPE L1-記憶層次教材.md",
+          "size": "5.8KB",
+          "format": "md"
+        },
+        {
+          "name": "11501 G3 HPE L1-理解層次教材.md",
+          "size": "5.7KB",
+          "format": "md"
+        },
+        {
+          "name": "11501 G3 HPE L1-應用層次教材.md",
+          "size": "4.6KB",
+          "format": "md"
+        },
+        {
+          "name": "11501 G3 HPE L1-分析層次教材.md",
+          "size": "6.2KB",
+          "format": "md"
+        },
+        {
+          "name": "11501 G3 HPE L1-記憶層次教材.docx",
+          "size": "39.1KB",
+          "format": "docx"
+        },
+        {
+          "name": "11501 G3 HPE L1-理解層次教材.docx",
+          "size": "39.0KB",
+          "format": "docx"
+        },
+        {
+          "name": "11501 G3 HPE L1-應用層次教材.docx",
+          "size": "38.6KB",
+          "format": "docx"
+        },
+        {
+          "name": "11501 G3 HPE L1-分析層次教材.docx",
+          "size": "39.2KB",
+          "format": "docx"
+        }
+      ]
+    }
+  ]
+}

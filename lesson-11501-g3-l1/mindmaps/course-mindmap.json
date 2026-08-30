@@ -1,0 +1,29 @@
+{
+  "root": "單元一 對抗惡視力",
+  "nodes": [
+    { "id": "root", "label": "對抗惡視力", "parent": null, "color": "#0088b5" },
+    { "id": "c1", "label": "認識近視", "parent": "root", "color": "#1aa6d6" },
+    { "id": "c1a", "label": "看遠模糊、看近清楚", "parent": "c1" },
+    { "id": "c1b", "label": "壞習慣造成近視", "parent": "c1" },
+    { "id": "c1c", "label": "長時間近距用眼", "parent": "c1" },
+    { "id": "c2", "label": "治療方式", "parent": "root", "color": "#26c6da" },
+    { "id": "c2a", "label": "假性近視及早治療", "parent": "c2" },
+    { "id": "c2b", "label": "點散瞳劑放鬆肌肉", "parent": "c2" },
+    { "id": "c2c", "label": "配戴眼鏡、遵醫囑", "parent": "c2" },
+    { "id": "c3", "label": "高度近視危機", "parent": "root", "color": "#e74c3c" },
+    { "id": "c3a", "label": "超過 500 度", "parent": "c3" },
+    { "id": "c3b", "label": "青光眼、視網膜剝離", "parent": "c3" },
+    { "id": "c3c", "label": "黃斑部病變、失明", "parent": "c3" },
+    { "id": "c4", "label": "護眼六招", "parent": "root", "color": "#2ecc71" },
+    { "id": "c4a", "label": "每天戶外 2 小時", "parent": "c4" },
+    { "id": "c4b", "label": "3C 每日不超過 1 小時", "parent": "c4" },
+    { "id": "c4c", "label": "用眼 30 分、休息 10 分", "parent": "c4" },
+    { "id": "c4d", "label": "坐姿 30cm、光線充足", "parent": "c4" },
+    { "id": "c4e", "label": "均衡吃魚、紅蘿蔔", "parent": "c4" },
+    { "id": "c4f", "label": "每半年定期檢查", "parent": "c4" },
+    { "id": "c5", "label": "愛眼宣言", "parent": "root", "color": "#f39c12" },
+    { "id": "c5a", "label": "訂目標改善壞習慣", "parent": "c5" },
+    { "id": "c5b", "label": "簽名見證、一週紀錄", "parent": "c5" },
+    { "id": "c5c", "label": "從知道做到每一天", "parent": "c5" }
+  ]
+}

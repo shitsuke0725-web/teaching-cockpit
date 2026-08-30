@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教學駕駛艙｜對抗惡視力</title>
+<style>
+:root {
+  --forest-50: #e6faf5;
+  --forest-100: #b3f0e1;
+  --forest-200: #80e5cd;
+  --forest-300: #4ddab9;
+  --forest-400: #1abc9c;
+  --forest-500: #0aa588;
+  --forest-600: #088a70;
+  --forest-700: #066f58;
+  --forest-800: #045440;
+  --forest-900: #023928;
+  --accent: #ffa502;
+  --accent-light: #fff3cd;
+  --success: #27ae60;
+  --danger: #e74c3c;
+  --warn: #f39c12;
+  --gray-50: #f8f9fa;
+  --gray-100: #e9ecef;
+  --gray-200: #dee2e6;
+  --gray-300: #ced4da;
+  --gray-400: #adb5bd;
+  --gray-500: #6c757d;
+  --gray-600: #495057;
+  --gray-700: #343a40;
+  --gray-800: #212529;
+  --gray-900: #121212;
+  --font-body: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow-sm: 0 1px 2px rgba(2,57,40,0.06);
+  --shadow-md: 0 4px 12px rgba(2,57,40,0.10);
+  --shadow-lg: 0 8px 24px rgba(2,57,40,0.14);
+  --ease-out: cubic-bezier(0.25,0.46,0.45,0.94);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, var(--forest-50) 0%, #ffffff 40%);
+  color: var(--gray-800);
+  line-height: 1.7;
+  padding-top: 64px;
+}
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: 64px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(10,165,136,0.12);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--space-6);
+}
+.logo {
+  display: flex; align-items: center; gap: var(--space-3);
+  font-weight: 700; font-size: 18px; color: var(--forest-700);
+  text-decoration: none;
+}
+.logo-icon {
+  width: 36px; height: 36px; border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--forest-400), var(--forest-600));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+}
+.nav-links {
+  display: flex; gap: var(--space-5); align-items: center;
+}
+.nav-links a {
+  color: var(--gray-600); text-decoration: none; font-size: 15px; font-weight: 500;
+  transition: color var(--duration-fast);
+}
+.nav-links a:hover, .nav-links a:focus { color: var(--forest-600); }
+.mode-toggle {
+  display: flex; gap: 0; background: var(--gray-100); border-radius: var(--radius-md); padding: 3px;
+}
+.mode-toggle button {
+  border: none; background: transparent; padding: 6px 14px; border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 600; color: var(--gray-500); cursor: pointer; transition: all var(--duration-fast);
+}
+.mode-toggle button.active {
+  background: #fff; color: var(--forest-600); box-shadow: var(--shadow-sm);
+}
+.hamburger {
+  display: none; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 6px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2.5px; background: var(--gray-700); border-radius: 2px; transition: var(--duration-fast);
+}
+.container {
+  max-width: 1100px; margin: 0 auto; padding: var(--space-8) var(--space-5) var(--space-12);
+}
+.module {
+  background: rgba(255,255,255,0.95);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  margin-bottom: var(--space-8);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(10,165,136,0.08);
+}
+.module-header {
+  display: flex; align-items: center; gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--forest-100);
+}
+.module-title {
+  font-size: 22px; font-weight: 700; color: var(--forest-700);
+}
+.module-icon {
+  width: 40px; height: 40px; border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--forest-400), var(--forest-500));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; flex-shrink: 0;
+}
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 10px 18px; border-radius: var(--radius-md); font-size: 15px; font-weight: 600;
+  border: 1.5px solid transparent; cursor: pointer; text-decoration: none;
+  transition: transform var(--duration-fast), box-shadow var(--duration-fast), background var(--duration-fast);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+  background: linear-gradient(135deg, var(--forest-400), var(--forest-500));
+  color: #fff; border-color: transparent;
+}
+.btn-primary:hover { box-shadow: 0 4px 12px rgba(10,165,136,0.3); }
+.btn-outline {
+  background: #fff; color: var(--forest-600); border-color: var(--forest-300);
+}
+.btn-outline:hover { background: var(--forest-50); }
+.pdf-wrap {
+  border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--gray-200);
+  background: var(--gray-50);
+}
+.pdf-wrap iframe {
+  width: 100%; height: 520px; border: none; display: block;
+}
+.audio-player {
+  background: var(--gray-50); border-radius: var(--radius-lg);
+  padding: var(--space-6); border: 1px solid var(--gray-200);
+}
+.player-main {
+  display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4);
+}
+.play-btn {
+  width: 56px; height: 56px; border-radius: 50%; border: none;
+  background: linear-gradient(135deg, var(--forest-400), var(--forest-500));
+  color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: transform var(--duration-fast), box-shadow var(--duration-fast);
+  flex-shrink: 0;
+}
+.play-btn:hover { transform: scale(1.05); box-shadow: 0 6px 16px rgba(10,165,136,0.25); }
+.progress-area { flex: 1; }
+.progress-bar {
+  height: 8px; background: var(--gray-200); border-radius: 4px; cursor: pointer; position: relative; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--forest-400), var(--forest-500));
+  border-radius: 4px; width: 0%; transition: width 0.1s linear;
+}
+.time-display {
+  font-size: 13px; color: var(--gray-500); font-family: var(--font-mono);
+  margin-top: var(--space-2); display: block;
+}
+.speed-controls {
+  display: flex; gap: var(--space-2);
+}
+.speed-btn {
+  padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--gray-300);
+  background: #fff; color: var(--gray-600); font-size: 13px; cursor: pointer; font-weight: 600;
+}
+.speed-btn.active {
+  background: var(--forest-500); color: #fff; border-color: var(--forest-500);
+}
+.info-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-5);
+}
+.info-item {
+  border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--gray-200);
+  background: #fff; cursor: pointer; transition: transform var(--duration-fast), box-shadow var(--duration-fast);
+}
+.info-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.info-item img {
+  width: 100%; height: 180px; object-fit: cover; display: block;
+}
+.info-item figcaption {
+  padding: var(--space-3) var(--space-4); font-size: 14px; color: var(--gray-600); font-weight: 500;
+}
+.lightbox {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center;
+  padding: var(--space-6); opacity: 0; animation: fadeIn var(--duration-normal) forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+.lightbox img {
+  max-width: 100%; max-height: 90vh; border-radius: var(--radius-md); box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.lightbox-close {
+  position: absolute; top: var(--space-5); right: var(--space-5);
+  width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.15);
+  color: #fff; font-size: 28px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.quiz-select {
+  display: flex; gap: var(--space-2); flex-wrap: wrap; margin-bottom: var(--space-5);
+}
+.quiz-chip {
+  padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--gray-300);
+  background: #fff; color: var(--gray-600); font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.quiz-chip.active {
+  background: var(--forest-500); color: #fff; border-color: var(--forest-500);
+}
+.question-card {
+  background: var(--gray-50); border-radius: var(--radius-md); padding: var(--space-6);
+  border: 1px solid var(--gray-200);
+}
+.question-text {
+  font-size: 18px; font-weight: 700; color: var(--gray-800); margin-bottom: var(--space-5); line-height: 1.6;
+}
+.options-grid {
+  display: flex; flex-direction: column; gap: var(--space-3);
+}
+.option-btn {
+  text-align: left; padding: var(--space-4); border-radius: var(--radius-md);
+  border: 1.5px solid var(--gray-200); background: #fff; color: var(--gray-700);
+  font-size: 15px; cursor: pointer; transition: all var(--duration-fast); font-weight: 500;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: var(--forest-400); background: var(--forest-50);
+}
+.option-btn.correct {
+  background: #e8f5e9; border-color: var(--success); color: #1b5e20;
+}
+.option-btn.wrong {
+  background: #ffebee; border-color: var(--danger); color: #b71c1c;
+}
+.option-btn:disabled { cursor: not-allowed; opacity: 0.95; }
+.hint-box {
+  margin-top: var(--space-4); padding: var(--space-4); border-radius: var(--radius-md);
+  background: var(--accent-light); border-left: 4px solid var(--accent); color: #7d5a00; font-size: 14px;
+}
+.rationale-box {
+  margin-top: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md);
+  background: #e3f2fd; border-left: 4px solid #2196f3; color: #0d47a1; font-size: 14px;
+}
+.quiz-progress {
+  font-size: 13px; color: var(--gray-500); margin-bottom: var(--space-4); font-weight: 600;
+}
+.result-score {
+  font-size: 48px; font-weight: 800; color: var(--forest-600); text-align: center; margin: var(--space-6) 0;
+}
+.result-label { text-align: center; color: var(--gray-600); margin-bottom: var(--space-6); }
+.review-item {
+  border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-3);
+  background: #fff;
+}
+.review-item.correct { border-left: 4px solid var(--success); }
+.review-item.wrong { border-left: 4px solid var(--danger); }
+.mindmap-wrap {
+  border-radius: var(--radius-md); border: 1px solid var(--gray-200); background: #fff; overflow: hidden;
+  position: relative; height: 520px; cursor: grab;
+}
+.mindmap-wrap:active { cursor: grabbing; }
+.mindmap-wrap svg {
+  width: 100%; height: 100%; display: block;
+}
+.mindmap-node rect {
+  transition: filter var(--duration-fast), transform var(--duration-fast);
+}
+.mindmap-node:hover rect {
+  filter: brightness(1.08);
+}
+.ref-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-4);
+}
+.ref-card {
+  border: 1px solid var(--gray-200); border-radius: var(--radius-md); padding: var(--space-5); background: #fff;
+}
+.ref-card h4 { font-size: 16px; color: var(--forest-700); margin-bottom: var(--space-3); }
+.ref-list { list-style: none; }
+.ref-list li { margin-bottom: var(--space-2); }
+.ref-list a {
+  color: var(--forest-600); text-decoration: none; font-size: 14px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+}
+.ref-list a:hover { text-decoration: underline; }
+.teacher-only { display: none; }
+body[data-mode="teacher"] .teacher-only { display: block; }
+body[data-mode="teacher"] .teacher-only-inline { display: inline; }
+.student-only-inline { display: inline; }
+body[data-mode="teacher"] .student-only-inline { display: none; }
+@media (max-width: 768px) {
+  .topbar { padding: 0 var(--space-4); height: 60px; }
+  .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0;
+    background: rgba(255,255,255,0.98); flex-direction: column; padding: var(--space-4); gap: var(--space-3);
+    border-bottom: 1px solid var(--gray-200); box-shadow: var(--shadow-md);
+  }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  .mode-toggle { margin-left: auto; margin-right: var(--space-3); }
+  .container { padding: var(--space-6) var(--space-4) var(--space-10); }
+  .module { padding: var(--space-5); margin-bottom: var(--space-6); }
+  .pdf-wrap iframe { height: 360px; }
+  .mindmap-wrap { height: 380px; }
+  .result-score { font-size: 36px; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container { padding: var(--space-8) var(--space-5) var(--space-10); }
+  .pdf-wrap iframe { height: 480px; }
+}
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--forest-400); outline-offset: 2px; border-radius: var(--radius-sm);
+}
+.fade-in { animation: fadeIn var(--duration-normal) var(--ease-out) forwards; }
+#quiz-intro p { margin-bottom: var(--space-4); color: var(--gray-600); }
+#feedback-area { display: none; }
+</style>
+</head>
+<body data-mode="student">
+<nav class="topbar" role="navigation" aria-label="主導覽">
+  <a href="#" class="logo" aria-label="教學駕駛艙首頁">
+    <div class="logo-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+    <span>教學駕駛艙｜對抗惡視力</span>
+  </a>
+  <div class="mode-toggle" role="group" aria-label="模式切換">
+    <button data-mode="teacher" aria-pressed="false">教師</button>
+    <button data-mode="student" class="active" aria-pressed="true">學生</button>
+  </div>
+  <button class="hamburger" aria-label="開啟選單" aria-expanded="false" aria-controls="nav-links">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="#slides">簡報</a>
+    <a href="#audio">音訊</a>
+    <a href="#infographics">圖表</a>
+    <a href="#quiz">測驗</a>
+    <a href="#mindmap">心智圖</a>
+  </div>
+</nav>
+
+<main class="container">
+  <section id="slides" class="module" aria-labelledby="slides-title">
+    <div class="module-header">
+      <div class="module-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+      <h2 class="module-title" id="slides-title">課程簡報</h2>
+    </div>
+    <div class="pdf-wrap">
+      <iframe src="slides/11501 G3 HPE L1-授課簡報.pdf#toolbar=0&amp;navpanes=0" title="課程簡報 PDF" loading="lazy"></iframe>
+    </div>
+    <div style="margin-top:var(--space-4); display:flex; gap:var(--space-3); flex-wrap:wrap;">
+      <a href="slides/11501 G3 HPE L1-授課簡報.pdf" download class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> 下載簡報</a>
+    </div>
+  </section>
+
+  <section id="audio" class="module" aria-labelledby="audio-title">
+    <div class="module-header">
+      <div class="module-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+      <h2 class="module-title" id="audio-title">課程音訊</h2>
+    </div>
+    <audio id="lesson-audio" src="audio/11501 G3 HPE L1-音訊總覽.m4a" preload="metadata"></audio>
+    <div class="audio-player">
+      <div class="player-main">
+        <button id="play-btn" class="play-btn" aria-label="播放"><svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
+        <div class="progress-area">
+          <div class="progress-bar" id="progress-bar" role="slider" aria-label="音訊進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="time-display" id="time-display">0:00 / 0:00</span>
+        </div>
+      </div>
+      <div class="speed-controls" role="group" aria-label="播放速度">
+        <button class="speed-btn" data-speed="0.75">0.75x</button>
+        <button class="speed-btn active" data-speed="1">1x</button>
+        <button class="speed-btn" data-speed="1.25">1.25x</button>
+        <button class="speed-btn" data-speed="1.5">1.5x</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="infographics" class="module" aria-labelledby="infographics-title">
+    <div class="module-header">
+      <div class="module-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h2 class="module-title" id="infographics-title">資訊圖表</h2>
+    </div>
+    <div class="info-grid">
+      <figure class="info-item" data-full="infographics/11501 G3 HPE L1-護眼六招.png" tabindex="0" role="button" aria-label="護眼六招，點擊放大">
+        <img src="infographics/11501 G3 HPE L1-護眼六招.png" alt="護眼六招資訊圖表：包含每天戶外2小時、3C不超過1小時、3010原則、坐姿30公分、均衡飲食、定期檢查等六大護眼方法" loading="lazy">
+        <figcaption>護眼六招：每日護眼行動指南</figcaption>
+      </figure>
+      <figure class="info-item" data-full="infographics/11501 G3 HPE L1-近視成因與危險.png" tabindex="0" role="button" aria-label="近視成因與危險，點擊放大">
+        <img src="infographics/11501 G3 HPE L1-近視成因與危險.png" alt="近視成因與危險資訊圖表：說明長時間近距離用眼、光線不足、姿勢不良等成因，以及高度近視導致視網膜剝離、青光眼等危險" loading="lazy">
+        <figcaption>近視成因與危險：認識威脅視力的凶手</figcaption>
+      </figure>
+      <figure class="info-item" data-full="infographics/11501 G3 HPE L1-近視對生活的影響.png" tabindex="0" role="button" aria-label="近視對生活的影響，點擊放大">
+        <img src="infographics/11501 G3 HPE L1-近視對生活的影響.png" alt="近視對生活的影響資訊圖表：說明近視對學習、運動、日常生活及未來職業選擇的影響" loading="lazy">
+        <figcaption>近視對生活的影響：看不清楚的世界</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="quiz" class="module" aria-labelledby="quiz-title">
+    <div class="module-header">
+      <div class="module-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+      <h2 class="module-title" id="quiz-title">隨堂測驗</h2>
+    </div>
+    <div class="quiz-select" role="tablist" aria-label="選擇測驗層次">
+      <button class="quiz-chip active" data-quiz="0" role="tab" aria-selected="true">記憶層次</button>
+      <button class="quiz-chip" data-quiz="1" role="tab" aria-selected="false">理解層次</button>
+      <button class="quiz-chip" data-quiz="2" role="tab" aria-selected="false">應用層次</button>
+      <button class="quiz-chip" data-quiz="3" role="tab" aria-selected="false">分析層次</button>
+    </div>
+    <div id="quiz-container">
+      <div id="quiz-intro">
+        <p>選擇上方層次後，點擊「開始測驗」進行 10 題挑戰。每題作答後會顯示結果，15 秒後自動進入下一題。</p>
+        <button id="start-quiz" class="btn btn-primary">開始測驗</button>
+      </div>
+      <div id="quiz-question" style="display:none;">
+        <div class="quiz-progress">題目 <span id="current-q">1</span> / <span id="total-q">10</span></div>
+        <div class="question-card">
+          <h3 class="question-text" id="question-text"></h3>
+          <div class="options-grid" id="options-container" role="group" aria-label="選項"></div>
+          <div id="feedback-area"></div>
+        </div>
+      </div>
+      <div id="quiz-result" style="display:none;">
+        <div class="result-score"><span id="score">0</span><span style="font-size:20px; color:var(--gray-500);">/10</span></div>
+        <p class="result-label" id="result-label"></p>
+        <div id="review-container"></div>
+        <div style="text-align:center; margin-top:var(--space-6);">
+          <button id="retry-quiz" class="btn btn-primary">重新測驗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mindmap" class="module" aria-labelledby="mindmap-title">
+    <div class="module-header">
+      <div class="module-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+      <h2 class="module-title" id="mindmap-title">單元心智圖</h2>
+    </div>
+    <p style="margin-bottom:var(--space-4); color:var(--gray-600); font-size:14px;">拖曳可平移，滾輪可縮放。點擊節點查看內容。</p>
+    <div class="mindmap-wrap" id="mindmap-wrap" tabindex="0" aria-label="單元知識架構心智圖，可拖曳平移與縮放">
+      <svg id="mindmap-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </section>
+
+  <section id="teacher-ref" class="module teacher-only" aria-labelledby="teacher-ref-title">
+    <div class="module-header">
+      <div class="module-icon" aria-hidden="true" style="background:linear-gradient(135deg,var(--accent),var(--warn));"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+      <h2 class="module-title" id="teacher-ref-title">教師參考素材</h2>
+    </div>
+    <div class="ref-grid">
+      <div class="ref-card">
+        <h4>產出物清單</h4>
+        <ul class="ref-list">
+          <li><a href="mindmaps/materials-mindmap.json" download>素材心智圖 JSON</a></li>
+          <li><a href="mindmaps/materials-inventory.json" download>素材清單 JSON</a></li>
+          <li><a href="mindmaps/course-mindmap.json" download>課程心智圖 JSON</a></li>
+        </ul>
+      </div>
+      <div class="ref-card">
+        <h4>授課素材</h4>
+        <ul class="ref-list">
+          <li><a href="slides/11501 G3 HPE L1-授課簡報.pdf" download>課程簡報 PDF</a></li>
+          <li><a href="audio/11501 G3 HPE L1-音訊總覽.m4a" download>課程音訊 M4A</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer style="text-align:center; padding:var(--space-8) var(--space-4); color:var(--gray-500); font-size:13px; border-top:1px solid var(--gray-200);">
+  <p>教學駕駛艙｜國小三年級健體「單元一 對抗惡視力」｜課程代碼 11501 G3 HPE L1</p>
+  <p style="margin-top:var(--space-2);">本網頁整合 NotebookLM 備課素材，供課堂教學與課後複習使用。</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+// ===== 內嵌資料 =====
+const QUIZ_DATA = [{"title":"近視測驗","questions":[{"question":"近視的定義是指看物體時出現什麼樣的狀況？","answerOptions":[{"text":"看近處清楚，看遠處模糊","isCorrect":true,"rationale":"近視患者的眼球成像位置不在視網膜上，導致遠方的影像看起來不清晰，但近方較清楚。"},{"text":"看遠處清楚，看近處模糊","isCorrect":false,"rationale":"這通常是遠視或老花的特徵，與近視的表現正好相反。"},{"text":"不論遠近看東西都很清楚","isCorrect":false,"rationale":"這是視力正常的狀態，並非近視的臨床表現。"},{"text":"看色彩會變淡，甚至看不見顏色","isCorrect":false,"rationale":"這是色盲或色弱的特徵，與物體成像的清晰度（近視）無關。"}],"hint":"想一想課本中提到小凡看黑板時需要做什麼動作才看得清楚。"},{"question":"下列哪一個行為是造成近視的主要原因之一？","answerOptions":[{"text":"長時間、近距離使用眼睛","isCorrect":true,"rationale":"長期近距離用眼會使眼球肌肉過度疲勞，是引發近視最普遍的環境因素。"},{"text":"每天戶外活動 $2$ 小時","isCorrect":false,"rationale":"這反而是預防近視的好習慣，能讓眼睛肌肉放鬆並接觸自然光線。"},{"text":"看書時有充足的照明","isCorrect":false,"rationale":"充足的照明可以減輕眼睛負擔，是保護視力的正確做法。"},{"text":"保持營養均衡，不挑食","isCorrect":false,"rationale":"攝取充足營養有助於眼睛健康，不會直接導致近視。"}],"hint":"哪些不好的習慣會讓眼睛感到痠澀和疲勞？"},{"question":"關於「假性近視」，下列敘述何者正確？","answerOptions":[{"text":"是因為眼球內肌肉暫時緊繃造成的狀態","isCorrect":true,"rationale":"假性近視並非真正的眼軸拉長，而是睫狀肌過度收縮導致的暫時性視力模糊。"},{"text":"假性近視已經是真正的近視了","isCorrect":false,"rationale":"假性近視是可逆的，只要適度休息或治療，視力有可能恢復正常。"},{"text":"點了散瞳劑也無法改善","isCorrect":false,"rationale":"散瞳劑可以幫助眼睛肌肉放鬆，是治療假性近視的有效方法之一。"},{"text":"不需要改變用眼習慣就會自然好","isCorrect":false,"rationale":"如果持續不良用眼習慣，假性近視很快就會演變成真的近視。"}],"hint":"注意「假性」這兩個字，代表它跟真的近視有什麼不同。"},{"question":"醫師開立的「散瞳劑」主要對眼睛有什麼幫助？","answerOptions":[{"text":"有助於眼睛肌肉放鬆，減緩度數增加","isCorrect":true,"rationale":"散瞳劑能強制睫狀肌放鬆，研究證實對治療假性近視及控制近視加深有效。"},{"text":"可以清洗眼睛裡的髒污","isCorrect":false,"rationale":"散瞳劑是功能性藥水，並非一般的生理食鹽水或人工淚液。"},{"text":"點完後可以立刻在陽光下看書","isCorrect":false,"rationale":"點完後瞳孔會放大，眼睛會比較怕光，不建議在強光下近距離用眼。"},{"text":"讓眼睛變得更亮、看得更遠","isCorrect":false,"rationale":"它並非直接增強視力，而是透過肌肉調節來達到保健效果。"}],"hint":"這是一種藥水，能幫辛苦工作的眼睛肌肉做什麼？"},{"question":"近視度數達到多少度以上，就會被稱為「高度近視」？","answerOptions":[{"text":"$100$ 度","isCorrect":false,"rationale":"$100$ 度屬於輕度近視，對眼睛結構的風險相對較小。"},{"text":"$300$ 度","isCorrect":false,"rationale":"$300$ 度是中度近視的範圍，還未達到「高度近視」的標準。"},{"text":"$500$ 度","isCorrect":true,"rationale":"醫學上通常將近視 $500$ 度以上定義為高度近視，其併發症風險會顯著提高。"},{"text":"$1000$ 度","isCorrect":false,"rationale":"雖然這確實很高，但在保健定義上，從 $500$ 度起就算高度近視。"}],"hint":"請回想「小叮嚀」單元中提到的警戒度數。"},{"question":"高度近視容易導致許多嚴重的眼睛併發症，下列何者「不是」課本提到的風險？","answerOptions":[{"text":"聽力受損導致耳鳴","isCorrect":true,"rationale":"近視是眼球的疾病，影響的是視覺而非聽覺系統。"},{"text":"視網膜剝離","isCorrect":false,"rationale":"高度近視會使眼球軸長變長，視網膜變薄，進而增加剝離的風險。"},{"text":"黃斑部病變","isCorrect":false,"rationale":"這是高度近視常見的併發症之一，會嚴重影響中央視覺。"},{"text":"青光眼","isCorrect":false,"rationale":"高度近視患者眼壓調節功能較差，發生青光眼的機率比一般人高。"}],"hint":"找一個跟「眼睛構造」沒有直接關係的選項。"},{"question":"為了保護眼睛，應該遵守「用眼 $30$ 分鐘，休息多少分鐘」的原則？","answerOptions":[{"text":"$1$ 分鐘","isCorrect":false,"rationale":"休息時間太短，無法讓疲勞的睫狀肌得到充分的放鬆。"},{"text":"$5$ 分鐘","isCorrect":false,"rationale":"雖然有休息，但建議時間應更長才能達到最佳護眼效果。"},{"text":"$10$ 分鐘","isCorrect":true,"rationale":"「$30$ 休 $10$」是推廣多年、最符合國小學生的健康用眼比例。"},{"text":"$60$ 分鐘","isCorrect":false,"rationale":"休息時間過長雖然好，但並不符合課本建議的標準比例。"}],"hint":"這是一個簡單的數字組合，常用於提醒學生下課休息。"},{"question":"是非題：為了養成良好的用眼習慣，讀書寫字時，眼睛距離桌面應保持 $30$ 公分以上。","answerOptions":[{"text":"正確","isCorrect":true,"rationale":"保持適當距離可以減輕眼睛調節的壓力，預防近視發生。"},{"text":"錯誤","isCorrect":false,"rationale":"這確實是正確的保健距離，太近會增加眼睛負擔。"}],"hint":"尺的長度大約就是這個建議距離。"},{"question":"為了了解視力狀況並及早發現問題，建議多久進行一次定期視力檢查？","answerOptions":[{"text":"每個月一次","isCorrect":false,"rationale":"視力變化通常不會這麼快，每個月檢查頻率過高且非必要。"},{"text":"每半年一次","isCorrect":true,"rationale":"每六個月檢查一次可以及時追蹤度數變化，是醫師建議的適當頻率。"},{"text":"每兩年一次","isCorrect":false,"rationale":"兩年才檢查一次可能會錯過治療假性近視或控制度數的黃金期。"},{"text":"等看不清楚時再檢查","isCorrect":false,"rationale":"預防勝於治療，定期檢查才能在視力惡化前採取措施。"}],"hint":"想一想學校每學期會安排幾次視力檢查。"},{"question":"是非題：配戴眼鏡後，如果覺得不美觀而經常不戴，或者持續近距離玩平板，近視度數仍會加深。","answerOptions":[{"text":"正確","isCorrect":true,"rationale":"不正確的配戴行為與不良用眼習慣是導致度數失控的主因。"},{"text":"錯誤","isCorrect":false,"rationale":"眼鏡只是輔助工具，不愛戴鏡及持續壞習慣確實會讓度數惡化。"}],"hint":"回想課本中「可可」分享她度數加深的原因。"}]},{"title":"近視測驗","questions":[{"question":"為什麼長時間「近距離」用眼（例如趴著看書）會容易導致近視？","answerOptions":[{"text":"因為眼睛內負責對焦的肌肉會一直處於緊繃狀態而感到疲勞。","isCorrect":true,"rationale":"長時間看近處會使眼球肌肉持續收縮，無法放鬆，久了就會造成視力不良。"},{"text":"因為近距離看書會讓書本上的文字變色，讓眼睛看不清。","isCorrect":false,"rationale":"文字的色彩並不會因為距離改變而影響肌肉緊繃程度。"},{"text":"因為近距離看書會減少光線進入眼睛，讓瞳孔變小。","isCorrect":false,"rationale":"瞳孔大小主要受光線強弱影響，而非距離導致近視的主因。"},{"text":"因為眼睛的淚水會被書本吸走，導致眼睛太乾。","isCorrect":false,"rationale":"眼睛乾澀與近視的成因（眼軸或肌肉問題）是不同的概念。"}],"hint":"請思考一下，當我們一直盯著很近的東西看時，眼睛的肌肉是放鬆還是用力的？"},{"question":"對於「假性近視」，為什麼及早配合醫師指示點「散瞳劑」有機會讓視力恢復？","answerOptions":[{"text":"因為散瞳劑可以讓過度疲勞而緊繃的眼部肌肉得到放鬆。","isCorrect":true,"rationale":"散瞳劑的藥理作用是幫助放鬆睫狀肌，使因暫時性疲勞引起的假性近視好轉。"},{"text":"因為散瞳劑可以把眼鏡的度數洗掉。","isCorrect":false,"rationale":"散瞳劑是藥水，作用於眼睛而非眼鏡。"},{"text":"因為散瞳劑可以讓眼睛長出新的視網膜。","isCorrect":false,"rationale":"人體器官無法透過藥水重新生長，這不符合科學事實。"},{"text":"因為點了藥水之後，眼睛就不需要再睡覺休息了。","isCorrect":false,"rationale":"睡眠是全身性的休息，點藥水並不能取代睡眠。"}],"hint":"這種藥水的主要功能跟「放鬆肌肉」有關喔！"},{"question":"為什麼醫學上常說「真性近視」是不可逆的，一旦度數產生就無法完全變回原狀？","answerOptions":[{"text":"因為近視後眼球的形狀（如眼軸長度）已經產生改變，難以恢復。","isCorrect":true,"rationale":"真性近視通常伴隨眼軸拉長，這種結構性的改變是目前醫學無法縮回來的。"},{"text":"因為目前的醫生還不夠聰明，不會做這種手術。","isCorrect":false,"rationale":"這與醫生的智慧無關，而是人體生理結構改變後的自然限制。"},{"text":"因為眼睛一旦戴過眼鏡就會產生依賴，不想變好。","isCorrect":false,"rationale":"眼鏡是輔助工具，並非導致近視無法恢復的生理原因。"},{"text":"因為近視是傳染病，會一直反覆發作。","isCorrect":false,"rationale":"近視屬於視力疾病，並非由細菌或病毒引起的傳染病。"}],"hint":"想一想，如果眼球的形狀像吹過的氣球一樣拉長了，還容易縮回去嗎？"},{"question":"為什麼在「光線不足」的地方看書對視力有害？","answerOptions":[{"text":"因為光線不夠會讓眼睛必須更費力去辨識文字，造成眼部疲勞。","isCorrect":true,"rationale":"在黑暗中看書，眼睛需要過度調節來對焦，容易增加近視風險。"},{"text":"因為書本上的字在黑暗中會跑來跑去。","isCorrect":false,"rationale":"書本是固體，字並不會物理性地移動。"},{"text":"因為沒有光線，書本會釋放出有害的物質。","isCorrect":false,"rationale":"書本並不會因為環境亮度而改變化學成分。"},{"text":"因為光線不足會讓書本變重，手會很痠。","isCorrect":false,"rationale":"重量與光線強弱無關，這不是影響視力的原因。"}],"hint":"想像你在很暗的地方找東西，眼睛是不是需要瞪得特別大、特別用力？"},{"question":"為什麼長時間玩平板或手機（$3C$ 產品）特別容易造成近視度數加深？","answerOptions":[{"text":"因為這些產品螢幕小、距離近且光線亮，會讓眼睛長時間高度緊繃。","isCorrect":true,"rationale":"長時間盯著發光的微小螢幕是近距離用眼最常見的錯誤行為。"},{"text":"因為電子產品裡的電磁波會把眼球變色。","isCorrect":false,"rationale":"雖然有電磁波，但其主要影響並非改變眼球顏色，也不直接導致近視。"},{"text":"因為手機遊戲太好玩，會讓人忘記眨眼睛。","isCorrect":false,"rationale":"這可能導致眼睛乾澀，但並非「度數增加」的最根本原因。"},{"text":"因為手機的螢幕會吸走眼睛的營養。","isCorrect":false,"rationale":"螢幕不會吸收人體的營養成分，這是不正確的觀念。"}],"hint":"想一想電子螢幕的大小，以及我們使用時通常保持多遠的距離？"},{"question":"在護眼妙招中，為什麼建議讀書寫字要保持 $30$ 公分以上的距離？","answerOptions":[{"text":"因為保持這個距離可以減輕眼睛對焦時的壓力，預防肌肉疲勞。","isCorrect":true,"rationale":"適當的距離能降低眼睛睫狀肌的負擔，防止眼軸過度受壓。"},{"text":"因為這樣可以避免聞到書本的墨水味。","isCorrect":false,"rationale":"氣味與視力保健無直接關聯。"},{"text":"因為保持 $30$ 公分，字看起來會變得比較大。","isCorrect":false,"rationale":"根據物理規律，距離越遠物體看起來應該越小。"},{"text":"因為這是學校老師為了讓教室整齊規定的。","isCorrect":false,"rationale":"這是健康科學的建議，目的是保護視力，而非單純為了整齊。"}],"hint":"距離越近，眼睛的肌肉就得越用力；距離稍微拉開一點會比較輕鬆喔！"},{"question":"為什麼多吃「魚類」和「紅蘿蔔」等食物可以幫助護眼？","answerOptions":[{"text":"因為這些食物含有保護視網膜和維持視覺健康所需的維生素與營養。","isCorrect":true,"rationale":"魚類含 Omega-3，紅蘿蔔含維生素 A，都是眼睛維持正常功能的關鍵營養素。"},{"text":"因為吃魚會讓眼睛長得跟魚一樣大。","isCorrect":false,"rationale":"食物的營養是用來維持功能，不會改變眼睛的長相。"},{"text":"因為紅蘿蔔是紅色的，多吃可以讓眼睛變得紅潤有神。","isCorrect":false,"rationale":"眼睛變紅通常是發炎，健康的眼睛不應該是紅色的。"},{"text":"因為魚游得很快，吃魚可以讓眼睛看東西的速度變快。","isCorrect":false,"rationale":"這是錯誤的聯想，食物的特性不會直接轉移到人體動作上。"}],"hint":"身體的每個器官都需要不同的「營養素」來維持健康。"},{"question":"為什麼看書或用電腦每 $30$ 分鐘，必須強迫自己休息 $10$ 分鐘？","answerOptions":[{"text":"因為休息可以中斷連續的用眼壓力，讓緊繃的眼部肌肉放鬆。","isCorrect":true,"rationale":"定時休息是預防近視最重要的習慣之一，能避免疲勞累積成傷害。"},{"text":"因為電腦需要關機散熱，否則會壞掉。","isCorrect":false,"rationale":"這個規定的主角是「人」的眼睛，而非電子產品的壽命。"},{"text":"因為這樣才有時間去吃零食跟喝飲料。","isCorrect":false,"rationale":"休息是為了保護眼睛，飲食並非主要目的。"},{"text":"因為 $10$ 分鐘剛好可以讓眼睛換一套新的電池。","isCorrect":false,"rationale":"人眼並非靠電池運作，這只是一種錯誤的比喻。"}],"hint":"就像跑完步需要停下來喘氣一樣，眼睛工作久了也需要什麼呢？"},{"question":"為什麼在晃動的「車內」看書會對眼睛造成很大的負擔？","answerOptions":[{"text":"因為車子晃動會導致眼睛與書本的距離不斷改變，迫使肌肉頻繁對焦。","isCorrect":true,"rationale":"頻繁且快速的焦距調節會極度消耗眼部肌肉的能量，導致嚴重的視疲勞。"},{"text":"因為車子裡的汽油味會燻到眼睛看不清。","isCorrect":false,"rationale":"汽油味主要影響嗅覺，與視覺調節的負擔無關。"},{"text":"因為車上的燈光通常是彩色的，會干擾視線。","isCorrect":false,"rationale":"主要負擔來自於「晃動」導致的對焦困難，而非燈光顏色。"},{"text":"因為在車上看書會讓車子跑不快。","isCorrect":false,"rationale":"乘客的行為不會影響車子的動力表現。"}],"hint":"想一想，如果目標物一直動來動去，你的眼睛是不是要一直調整才能看清楚？"},{"question":"為什麼醫師建議每天要進行「戶外活動」兩小時來預防近視？","answerOptions":[{"text":"因為戶外空間大，眼睛可以經常眺望遠方，並接受有益的陽光。","isCorrect":true,"rationale":"眺望遠方能讓睫狀肌徹底放鬆，且陽光能刺激眼球產生保護物質。"},{"text":"因為外面有新鮮空氣，可以吹乾眼淚。","isCorrect":false,"rationale":"空氣新鮮對呼吸道有益，但「吹乾眼淚」對保護視力沒有幫助。"},{"text":"因為在外面跑來跑去，近視病毒就會被甩掉。","isCorrect":false,"rationale":"近視並非由病毒引起，不能透過跑步「甩掉」。"},{"text":"因為外面的樹都是綠色的，綠色可以把近視吸走。","isCorrect":false,"rationale":"綠色植物對眼睛好是因為通常代表「遠眺」，顏色本身沒有吸走疾病的能力。"}],"hint":"在教室裡我們只能看近處，在操場上我們可以看哪裡呢？"}]},{"title":"視力保健測驗","questions":[{"question":"小明放假在家玩平板電腦遊戲，為了保護視力，他應該如何安排使用時間？","answerOptions":[{"text":"每用眼 30 分鐘，休息 10 分鐘","isCorrect":true,"rationale":"這符合護眼小專家的「3010」原則，能讓眼睛肌肉適度放鬆。"},{"text":"連續玩 1 小時後，再閉眼休息 5 分鐘","isCorrect":false,"rationale":"連續用眼時間過長會增加眼睛負擔，且休息時間不足以抵消疲勞。"},{"text":"一次玩到眼睛覺得痠痛才停止使用","isCorrect":false,"rationale":"當眼睛感到痠痛時已經造成過度疲勞，應在不適感出現前就定時休息。"},{"text":"只要把螢幕亮度調到最高，玩多久都沒關係","isCorrect":false,"rationale":"螢幕亮度過高反而會刺激眼睛，且長時間近距離用眼是近視的主因。"}],"hint":"記得課本中提到的「3010」護眼黃金原則。"},{"question":"小華在寫作業時，頭趴得低低的，眼睛離書本不到 $10$ 公分。根據正確的用眼習慣，他應該調整成什麼姿勢？","answerOptions":[{"text":"坐姿端正，眼睛距離桌面 $30$ 公分以上","isCorrect":true,"rationale":"保持適當的距離與端正坐姿，是避免近視度數加深的重要行為。"},{"text":"只要燈光夠亮，趴著寫作業也可以","isCorrect":false,"rationale":"光線雖重要，但不良的姿勢和過近的距離才是導致視力惡化的主因。"},{"text":"躺在沙發上寫，這樣背部比較放鬆","isCorrect":false,"rationale":"躺著閱讀或寫字會讓兩眼受光不均且距離過近，不利於視力健康。"},{"text":"將書本墊高，讓眼睛距離書本 $15$ 公分即可","isCorrect":false,"rationale":"$15$ 公分的距離仍然太近，正確的護眼距離應至少達到 $30$ 公分。"}],"hint":"注意坐姿以及眼睛與桌面應保持的公分數。"},{"question":"全家一起搭遊覽車去郊遊，小美覺得路程很長，想在車上拿出漫畫書來看。你建議她該怎麼做？","answerOptions":[{"text":"為了保護眼睛，不應該在搖晃的車上閱讀","isCorrect":true,"rationale":"在不穩定的環境中讀書，眼睛為了對焦會產生極大的壓力與疲勞。"},{"text":"只要打開座位上的閱讀燈就可以看","isCorrect":false,"rationale":"雖然光線充足很重要，但車子的晃動會讓眼睛難以聚焦，容易造成近視。"},{"text":"戴著太陽眼鏡看書，可以減少光線干擾","isCorrect":false,"rationale":"太陽眼鏡是用來遮陽的，在車內閱讀反而會讓視線過暗，加重眼睛負擔。"},{"text":"閉上一隻眼睛看，輪流讓眼睛休息","isCorrect":false,"rationale":"這種方法會造成兩眼視力不平衡，且無法解決車體晃動對對焦的影響。"}],"hint":"考慮環境的穩定性對眼睛對焦功能的影響。"},{"question":"小強看電視時總是不自覺地越走越近。為了視力健康，他在看電視時應該注意什麼？","answerOptions":[{"text":"保持適當距離，並限制每日觀看的時間","isCorrect":true,"rationale":"距離與時間的雙重控制，是保護靈魂之窗的基本方法。"},{"text":"只要看完後有去點藥水，距離近一點沒關係","isCorrect":false,"rationale":"藥水只是治療輔助，無法抵消長時間、近距離用眼帶來的生理損傷。"},{"text":"為了看清楚，應該要把房間的燈全部關掉","isCorrect":false,"rationale":"螢幕與環境的光線反差過大會造成眼睛嚴重疲勞。"},{"text":"電視畫面會動，所以不需要遵守 30 分鐘休息一次的規定","isCorrect":false,"rationale":"不論畫面是否跳動，長時間注視螢幕都會使睫狀肌持續緊繃。"}],"hint":"考慮距離以及觀看時間的控制。"},{"question":"週末到了，小凡想要安排一個「護眼的一天」，他應該如何計畫他的活動？","answerOptions":[{"text":"安排至少 2 小時的戶外活動，讓眼睛望遠放鬆","isCorrect":true,"rationale":"研究顯示每天戶外活動 2 到 3 小時，能有效預防近視與延緩度數增加。"},{"text":"整天待在圖書館看書，不碰任何電子產品","isCorrect":false,"rationale":"長時間近距離閱讀同樣會造成用眼過度，應搭配戶外活動放鬆肌肉。"},{"text":"早上睡到中午，下午看一整天電視來放鬆心情","isCorrect":false,"rationale":"長時間看電視是典型的錯誤用眼習慣，對視力保護沒有幫助。"},{"text":"在房間裡玩拼圖或樂高，避免眼睛亂動","isCorrect":false,"rationale":"拼圖和樂高屬於近距離精細工作，長時間進行仍會使眼睛疲勞。"}],"hint":"望向遠方的自然景觀對放鬆睫狀肌很有幫助。"},{"question":"媽媽準備煮晚餐，她想挑選一些對視力保護有幫助的食材，下列哪一組選擇最合適？","answerOptions":[{"text":"魚肉、紅蘿蔔與深綠色蔬菜","isCorrect":true,"rationale":"這些食物含有豐富的營養素，能幫助維護視網膜健康與維持正常視力。"},{"text":"珍珠奶茶、炸雞排與洋芋片","isCorrect":false,"rationale":"高糖與油炸食物不具備保護視力的特定營養，且不利於整體健康。"},{"text":"白飯配可樂，再加上大量的甜食","isCorrect":false,"rationale":"缺乏維生素的飲食無法提供眼睛所需的能量與修復養分。"},{"text":"只要是好吃的零食，對眼睛都一樣有幫助","isCorrect":false,"rationale":"並非所有食物都有護眼功效，應選擇具備特定營養成分的天然食物。"}],"hint":"回憶課本中提到的護眼妙招，哪些天然食物被列在推薦名單中？"},{"question":"醫師診斷小凡患有「假性近視」，並開立了「散瞳劑」給他使用。小凡應該如何正確對待這項治療？","answerOptions":[{"text":"按時點藥水，並積極改善錯誤的用眼習慣","isCorrect":true,"rationale":"散瞳劑能幫助眼睛肌肉放鬆，配合良好習慣才能真正防止轉變為真性近視。"},{"text":"只要有點藥水，就可以繼續趴著看書","isCorrect":false,"rationale":"若不改善錯誤習慣，即使點了藥水，近視度數仍然會持續增加。"},{"text":"點藥水後眼睛會怕光，所以出門要戴墨鏡並停止運動","isCorrect":false,"rationale":"雖然需要防範光線刺激，但正常的戶外運動對保護眼睛依然很重要。"},{"text":"假性近視不是真的近視，所以不需要特別理會","isCorrect":false,"rationale":"假性近視是重要的警訊，若不即時治療與改善，很快就會變成永久性的近視。"}],"hint":"散瞳劑的功能是輔助放鬆，而非唯一的護眼方法。"},{"question":"小明視力檢查結果正常，但他看到同學可可因為不愛戴眼鏡而度數增加。小明該如何維持健康的視力？","answerOptions":[{"text":"每半年定期到眼科診所檢查視力","isCorrect":true,"rationale":"定期檢查可以及早發現問題並處理，是視力保健的基礎工作。"},{"text":"只要覺得眼睛不痠，就不需要檢查","isCorrect":false,"rationale":"視力惡化初期往往沒有明顯感覺，不能僅憑主觀感受來判斷。"},{"text":"三年檢查一次就好，不用太頻繁","isCorrect":false,"rationale":"三年時間過長，兒童視力變化快速，半年一次較為安全。"},{"text":"每天檢查一次，才能最快知道視力變化","isCorrect":false,"rationale":"每天檢查並無必要且浪費資源，應建立穩定且長期的追蹤機制。"}],"hint":"視力保健需要長時間的追蹤，建議的時間頻率為何？"},{"question":"小凡在晚上想看漫畫，但他的房間只有一盞昏暗的小夜燈。他應該怎麼做才能兼顧興趣與護眼？","answerOptions":[{"text":"坐到書桌旁並打開足夠亮度的檯燈","isCorrect":true,"rationale":"充足且均勻的照明是閱讀的基本需求，能減輕眼睛對焦時的壓力。"},{"text":"趴在地上看，離小夜燈近一點就看得到了","isCorrect":false,"rationale":"趴姿會讓距離過近，且小夜燈的光源不穩定且不足以供應閱讀需求。"},{"text":"換成用手機看，因為螢幕自己會發光，不用開燈","isCorrect":false,"rationale":"在黑暗中注視發光螢幕對眼睛傷害極大，會造成嚴重的疲勞與病變。"},{"text":"只要看得見字，光線暗一點也沒關係","isCorrect":false,"rationale":"在弱光下用眼，眼睛會因為努力對焦而使睫狀肌過度緊繃。"}],"hint":"閱讀時的環境光線強度對視力有直接影響。"},{"question":"老師提到近視是「不可回復」的，一旦變成「高度近視」會有許多併發症。請問高度近視指的是度數超過幾度？","answerOptions":[{"text":"$500$ 度","isCorrect":true,"rationale":"根據醫學定義與課本說明，近視度數超過 $500$ 度即為高度近視，風險較高。"},{"text":"$100$ 度","isCorrect":false,"rationale":"$100$ 度屬於輕度近視，雖然也要注意，但未達到高度近視的危險等級。"},{"text":"$200$ 度","isCorrect":false,"rationale":"$200$ 度仍屬於中輕度近視，尚不屬於容易產生嚴重併發症的高度近視。"},{"text":"$300$ 度","isCorrect":false,"rationale":"雖然 $300$ 度已經會影響生活，但高度近視的標準定在更高的度數。"}],"hint":"這是一個重要的醫學分界點，超過這個數字後眼睛容易出現嚴重疾病。"}]},{"title":"近視測驗","questions":[{"question":"根據課本內容，比較「假性近視」與「真性近視」的主要差別，下列哪一項分析是正確的？","answerOptions":[{"text":"假性近視是眼球肌肉暫時緊繃，可透過藥物治療恢復；真性近視則不可逆轉。","isCorrect":true,"rationale":"假性近視是由於睫狀肌過度收縮導致的暫時性視力下降，而真性近視通常涉及眼軸增長，是無法恢復的。"},{"text":"兩者都只是眼睛疲勞，只要多睡覺就能完全恢復視力。","isCorrect":false,"rationale":"這忽略了真性近視在生理結構上是不可逆的特性，且睡眠無法解決眼軸變長的問題。"},{"text":"假性近視需要配戴眼鏡，而真性近視只需要點散瞳劑即可。","isCorrect":false,"rationale":"治療方式被混淆了，通常假性近視是透過藥物放鬆肌肉，而真性近視才需要光學矯正。"},{"text":"只有真性近視會看遠處模糊，假性近視則不會影響視物清晰度。","isCorrect":false,"rationale":"無論是真性還是假性近視，患者都會感受到遠處影像模糊，這並非兩者的區別點。"}],"hint":"請思考哪一種近視情況是與「肌肉暫時性狀態」有關且具備可恢復性。"},{"question":"分析為什麼醫學研究建議「近視發生的年紀越小，未來變成高度近視的機率越高」？","answerOptions":[{"text":"因為年紀小的兒童眼球仍在發育，一旦近視，眼軸增長的空間與時間更長。","isCorrect":true,"rationale":"兒童身體發育尚未完成，眼軸會隨生長而增長，若過早近視，度數累積的潛在時間較長。"},{"text":"因為小學生的眼鏡通常配得不夠精準，導致度數增加。","isCorrect":false,"rationale":"這將原因歸咎於外部器材，而非生理上的發育因素與長時間近距離用眼的行為影響。"},{"text":"因為年紀小的孩子體力比較好，看電視的時間自然比大人長。","isCorrect":false,"rationale":"這是一種行為習慣的推測，並非解釋生理上度數加深較快的科學機制。"},{"text":"因為年幼時期的散瞳劑藥效比較弱，無法抑制度數加深。","isCorrect":false,"rationale":"散瞳劑的效用與年齡無直接負相關，且這並非導致早發性近視變為高度近視的主因。"}],"hint":"請考慮人體生理發育與時間累積對眼球結構變化的長期影響。"},{"question":"在下列用眼情境中，判斷哪一項對視力造成的傷害風險最高？","answerOptions":[{"text":"在行駛中的公車上閱讀有趣的繪本。","isCorrect":true,"rationale":"車身晃動會使眼睛必須不斷劇烈調整焦距，造成睫狀肌極度疲勞，對視力傷害極大。"},{"text":"在明亮的教室裡寫數學測驗卷。","isCorrect":false,"rationale":"充足的照明與正常的書寫姿勢是正確的用眼行為，風險極低。"},{"text":"每天固定在公園跑步或散步 $1$ 小時。","isCorrect":false,"rationale":"戶外活動能讓眼睛望遠放鬆，是保護視力的正面行為而非風險。"},{"text":"坐在沙發上，距離 $3$ 公尺觀看電視節目。","isCorrect":false,"rationale":"只要保持適當距離並注意休息，這屬於常規用眼範圍，風險遠低於晃動中閱讀。"}],"hint":"思考當環境不穩定、影像持續晃動時，眼睛肌肉需要做出的應對反應。"},{"question":"分析高度近視（度數超過 $500^\\circ$）之所以被視為危險，最核心的原因為何？","answerOptions":[{"text":"它容易引發視網膜剝離、黃斑部病變等嚴重併發症，甚至導致失明。","isCorrect":true,"rationale":"高度近視會使眼球壁變薄、結構脆弱，進而增加眼底病變的風險。"},{"text":"高度近視的人買不到合適的太陽眼鏡。","isCorrect":false,"rationale":"這僅是生活便利性的問題，與醫學上定義的生理危險無關。"},{"text":"高度近視者的眼鏡片會很厚，運動時容易摔破受傷。","isCorrect":false,"rationale":"雖然這是安全隱憂，但相較於眼底病變帶來的永久失明風險，這並非醫學上的核心威脅。"},{"text":"高度近視會導致嗅覺與聽覺也跟著變差。","isCorrect":false,"rationale":"視力障礙與嗅覺或聽覺功能並無直接的生理病理關聯。"}],"hint":"請從眼球內部的健康結構與可能的長期併發症後果來思考。"},{"question":"比較不同的護眼行為，下列哪一組行為對減緩近視度數加深最具有直接且實質的效果？","answerOptions":[{"text":"保持適當閱讀距離 $30\\text{ cm}$ 並落實「用眼 $30$ 分鐘，休息 $10$ 分鐘」。","isCorrect":true,"rationale":"正確的姿勢與充足的休息能有效緩解睫狀肌壓力，是預防度數加深的基礎關鍵。"},{"text":"每天吃大量的紅蘿蔔，但維持長時間看手機的習慣。","isCorrect":false,"rationale":"營養雖有輔助，但若不良用眼習慣不改，單靠飲食無法抵銷肌肉疲勞帶來的傷害。"},{"text":"只有在考試前才戴眼鏡，平時模糊看東西以「訓練」眼睛。","isCorrect":false,"rationale":"模糊視物會迫使眼睛更用力對焦，反而加深疲勞並導致度數快速增加。"},{"text":"配戴最昂貴的眼鏡架，但不定期進行視力複檢。","isCorrect":false,"rationale":"眼鏡架不影響視力保健，定期檢查才能監測度數變化並調整治療方案。"}],"hint":"考慮「預防勝於治療」以及如何從源頭減少眼睛肌肉的壓力。"},{"question":"分析小凡在診所點「散瞳劑」的目的，主要是為了解決什麼生理問題？","answerOptions":[{"text":"強制放鬆過度疲勞且緊繃的眼睛肌肉，以治療假性近視。","isCorrect":true,"rationale":"散瞳劑（睫狀肌麻痺劑）能解除睫狀肌的痙攣狀態，使眼睛恢復應有的調節力。"},{"text":"讓瞳孔變小，以便過濾掉有害的太陽光。","isCorrect":false,"rationale":"散瞳劑實際上會使瞳孔放大，這也是點藥後會感到畏光的原因。"},{"text":"增加眼淚分泌，預防看書太久導致的乾眼症。","isCorrect":false,"rationale":"散瞳劑的作用是調節肌肉而非刺激淚腺分泌。"},{"text":"清潔眼球表面的細菌，預防流行性結膜炎。","isCorrect":false,"rationale":"這是抗生素眼藥水的功能，散瞳劑並不具備殺菌或預防傳染病的效果。"}],"hint":"此藥物的作用對象是眼球內控制焦距的組織。"},{"question":"判斷下列哪位同學對「配戴眼鏡」的觀點符合正確的視力保健原則？","answerOptions":[{"text":"阿強：「如果醫師建議配鏡就要穩定配戴，否則看東西不清楚會讓度數加深更快。」","isCorrect":true,"rationale":"配戴合適眼鏡能提供清晰影像，減少大腦與眼睛為了看清而產生的代償性疲勞。"},{"text":"美美：「眼鏡好醜，我只有在老師看我的時候才戴一下，平時不戴也沒關係。」","isCorrect":false,"rationale":"斷斷續續配戴或在視物模糊時不戴，會讓眼睛長期處於壓力下，度數容易失控。"},{"text":"小明：「戴眼鏡會讓眼球凸出來，所以即使看不清楚也絕對不能戴眼鏡。」","isCorrect":false,"rationale":"眼球凸出是高度近視導致眼軸變長的結果，而非眼鏡造成的現象。"},{"text":"花花：「戴了眼鏡以後近視就會變好，所以我可以隨便看多久電視都沒關係。」","isCorrect":false,"rationale":"眼鏡只是矯正工具而非治療藥物，若不改善用眼習慣，度數依然會持續增加。"}],"hint":"請思考維持「視覺清晰度」對減緩眼部壓力有什麼正面意義。"},{"question":"比較「下課到室外望遠」與「在教室休息趴睡」對護眼的價值，哪一項分析更合理？","answerOptions":[{"text":"望遠能讓睫狀肌真正放鬆；趴睡雖然休息了身體，但眼睛並未獲得望遠調節的機會。","isCorrect":true,"rationale":"眼睛放鬆的關鍵在於調節焦距至遠方，戶外環境能提供充足的空間讓肌肉舒張。"},{"text":"兩者效果完全一樣，只要閉上眼睛就是最好的保護方式。","isCorrect":false,"rationale":"閉眼僅是短暫休息，望遠運動對調節力的恢復具備閉眼所沒有的獨特生理效益。"},{"text":"在教室趴睡更好，因為室外光線太強反而會傷害視網膜。","isCorrect":false,"rationale":"只要不是直視太陽，正常的室外自然光有助於分泌多巴胺，預防近視加深。"},{"text":"下課望遠太浪費體力，應該留在座位置上背書對學業比較有幫助。","isCorrect":false,"rationale":"這偏離了健康維護的主題，且忽略了長期視力惡化對學習帶來的負面影響。"}],"hint":"關鍵在於「肌肉調節」的原理，眼睛在看遠方時的狀態。"},{"question":"判斷下列關於環境因素的描述，哪一項分析正確地指出其對視力的威脅？","answerOptions":[{"text":"在昏暗的光線下閱讀，眼睛必須費力捕捉影像，容易導致視力迅速惡化。","isCorrect":true,"rationale":"光線不足會降低對比度，使眼睛調節系統負擔過重，引發近視加深。"},{"text":"環境太安靜會讓眼睛太放鬆，反而容易產生假性近視。","isCorrect":false,"rationale":"環境噪音程度與視力生理變化並無已知的直接因果關係。"},{"text":"桌子太高會讓眼睛看書距離變遠，對視力是有害的。","isCorrect":false,"rationale":"適當增加閱讀距離（只要不超過正常範圍）通常有助於放鬆，而非有害。"},{"text":"牆壁顏色太鮮艷會導致色盲，進而引發近視度數增加。","isCorrect":false,"rationale":"色盲通常是遺傳性或視網膜細胞問題，與牆壁顏色或近視度數無關。"}],"hint":"請思考「光線明暗」如何影響眼睛對物體輪廓與細節的辨識難度。"},{"question":"綜合分析課本案例，造成小凡視力惡化的原因中，哪一項屬於他可以主動改善的個人習慣？","answerOptions":[{"text":"原本打電動時間太久沒休息，應改為設定定時器提醒自己適時遠眺。","isCorrect":true,"rationale":"個人對用眼時間的管理屬於可控的自律行為，是改善視力的核心手段。"},{"text":"怪罪教室的黑板字太小，要求老師把字寫大一點。","isCorrect":false,"rationale":"這是改變環境因素而非個人習慣，且若度數已深，字寫再大也無法解決視力問題。"},{"text":"拒絕參加每半年的視力檢查，以免發現度數加深心情不好。","isCorrect":false,"rationale":"逃避檢查會錯過黃金治療期，是不負責任的錯誤行為。"},{"text":"要求父母更換更高價的手機螢幕，認為這樣就不會傷眼睛。","isCorrect":false,"rationale":"不論螢幕品質如何，長時間近距離用眼本身就是傷害來源，這並非正確的改善重點。"}],"hint":"請從「自律管理」與「行為改變」的角度找出最有效的解決策略。"}]}];
+const MINDMAP_DATA = {"root":"單元一 對抗惡視力","nodes":[{"id":"root","label":"對抗惡視力","parent":null,"color":"#0088b5"},{"id":"c1","label":"認識近視","parent":"root","color":"#1aa6d6"},{"id":"c1a","label":"看遠模糊、看近清楚","parent":"c1"},{"id":"c1b","label":"壞習慣造成近視","parent":"c1"},{"id":"c1c","label":"長時間近距用眼","parent":"c1"},{"id":"c2","label":"治療方式","parent":"root","color":"#26c6da"},{"id":"c2a","label":"假性近視及早治療","parent":"c2"},{"id":"c2b","label":"點散瞳劑放鬆肌肉","parent":"c2"},{"id":"c2c","label":"配戴眼鏡、遵醫囑","parent":"c2"},{"id":"c3","label":"高度近視危機","parent":"root","color":"#e74c3c"},{"id":"c3a","label":"超過 500 度","parent":"c3"},{"id":"c3b","label":"青光眼、視網膜剝離","parent":"c3"},{"id":"c3c","label":"黃斑部病變、失明","parent":"c3"},{"id":"c4","label":"護眼六招","parent":"root","color":"#2ecc71"},{"id":"c4a","label":"每天戶外 2 小時","parent":"c4"},{"id":"c4b","label":"3C 每日不超過 1 小時","parent":"c4"},{"id":"c4c","label":"用眼 30 分、休息 10 分","parent":"c4"},{"id":"c4d","label":"坐姿 30cm、光線充足","parent":"c4"},{"id":"c4e","label":"均衡吃魚、紅蘿蔔","parent":"c4"},{"id":"c4f","label":"每半年定期檢查","parent":"c4"},{"id":"c5","label":"愛眼宣言","parent":"root","color":"#f39c12"},{"id":"c5a","label":"訂目標改善壞習慣","parent":"c5"},{"id":"c5b","label":"簽名見證、一週紀錄","parent":"c5"},{"id":"c5c","label":"從知道做到每一天","parent":"c5"}]};
+
+// ===== 頂部導航與模式切換 =====
+const body = document.body;
+const modeBtns = document.querySelectorAll('.mode-toggle button');
+modeBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const mode = btn.dataset.mode;
+    body.dataset.mode = mode;
+    modeBtns.forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); });
+    localStorage.setItem('cockpit-mode', mode);
+  });
+});
+const savedMode = localStorage.getItem('cockpit-mode');
+if (savedMode) {
+  body.dataset.mode = savedMode;
+  modeBtns.forEach(b => { b.classList.toggle('active', b.dataset.mode === savedMode); b.setAttribute('aria-pressed', b.dataset.mode === savedMode); });
+}
+
+// 漢堡選單
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+hamburger.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open'); hamburger.setAttribute('aria-expanded', false);
+}));
+
+// ===== 音訊播放器 =====
+const audio = document.getElementById('lesson-audio');
+const playBtn = document.getElementById('play-btn');
+const progressBar = document.getElementById('progress-bar');
+const progressFill = document.getElementById('progress-fill');
+const timeDisplay = document.getElementById('time-display');
+const iconPlay = document.getElementById('icon-play');
+const iconPause = document.getElementById('icon-pause');
+let isDragging = false;
+
+function fmtTime(s) {
+  if (!isFinite(s)) return '0:00';
+  const m = Math.floor(s/60); const sec = Math.floor(s%60);
+  return m + ':' + sec.toString().padStart(2,'0');
+}
+function updateProgress() {
+  if (!audio.duration) return;
+  const pct = (audio.currentTime/audio.duration)*100;
+  progressFill.style.width = pct + '%';
+  progressBar.setAttribute('aria-valuenow', Math.round(pct));
+  timeDisplay.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(audio.duration);
+}
+playBtn.addEventListener('click', () => {
+  if (audio.paused) { audio.play(); } else { audio.pause(); }
+});
+audio.addEventListener('play', () => { iconPlay.style.display='none'; iconPause.style.display='block'; playBtn.setAttribute('aria-label','暫停'); });
+audio.addEventListener('pause', () => { iconPlay.style.display='block'; iconPause.style.display='none'; playBtn.setAttribute('aria-label','播放'); });
+audio.addEventListener('timeupdate', updateProgress);
+audio.addEventListener('loadedmetadata', updateProgress);
+audio.addEventListener('ended', () => { iconPlay.style.display='block'; iconPause.style.display='none'; playBtn.setAttribute('aria-label','播放'); });
+
+function seekAudio(clientX) {
+  const rect = progressBar.getBoundingClientRect();
+  let pct = (clientX - rect.left)/rect.width;
+  pct = Math.max(0, Math.min(1, pct));
+  if (audio.duration) audio.currentTime = pct * audio.duration;
+}
+progressBar.addEventListener('click', e => seekAudio(e.clientX));
+progressBar.addEventListener('mousedown', e => { isDragging=true; seekAudio(e.clientX); });
+window.addEventListener('mousemove', e => { if(isDragging){ e.preventDefault(); seekAudio(e.clientX); } });
+window.addEventListener('mouseup', () => { isDragging=false; });
+
+// 速度控制
+document.querySelectorAll('.speed-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    audio.playbackRate = parseFloat(btn.dataset.speed);
+  });
+});
+
+// 恢復音訊進度
+const savedAudio = localStorage.getItem('cockpit-audio-time');
+if (savedAudio && audio.src) {
+  audio.addEventListener('loadedmetadata', () => { audio.currentTime = parseFloat(savedAudio) || 0; }, {once:true});
+}
+setInterval(() => { if (!audio.paused && isFinite(audio.currentTime)) localStorage.setItem('cockpit-audio-time', audio.currentTime); }, 5000);
+
+// ===== 鍵盤快速鍵 =====
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
+  switch(e.key) {
+    case ' ': e.preventDefault(); playBtn.click(); break;
+    case 'ArrowRight': if(audio.src){ e.preventDefault(); audio.currentTime = Math.min(audio.duration||Infinity, audio.currentTime+10); } break;
+    case 'ArrowLeft': if(audio.src){ e.preventDefault(); audio.currentTime = Math.max(0, audio.currentTime-10); } break;
+  }
+});
+
+// ===== 資訊圖表燈箱 =====
+document.querySelectorAll('.info-item').forEach(item => {
+  const open = () => {
+    const src = item.dataset.full;
+    const lb = document.createElement('div');
+    lb.className = 'lightbox';
+    lb.setAttribute('role','dialog');
+    lb.setAttribute('aria-modal','true');
+    lb.setAttribute('aria-label','放大檢視');
+    lb.innerHTML = '<img src="'+src+'" alt="'+item.querySelector('img').alt+'"><button class="lightbox-close" aria-label="關閉">&times;</button>';
+    document.body.appendChild(lb);
+    const close = () => { lb.remove(); document.removeEventListener('keydown', onKey); };
+    const onKey = ev => { if(ev.key==='Escape') close(); };
+    document.addEventListener('keydown', onKey);
+    lb.addEventListener('click', e => { if(e.target===lb || e.target.classList.contains('lightbox-close')) close(); });
+  };
+  item.addEventListener('click', open);
+  item.addEventListener('keydown', e => { if(e.key==='Enter' || e.key===' '){ e.preventDefault(); open(); } });
+});
+
+// ===== 測驗模組 =====
+// 清洗 NotebookLM 留在題目/選項的 LaTeX 數字包裝（如 $500$、$30$、$2$ 小時）→ 純數字
+function cleanMathText(s) {
+  if (!s) return s;
+  // 把 $n.n$ 或 $n$ 或 $n 與附近文字$ 的 LaTeX 包裝拆掉，保留內部文字
+  return String(s).replace(/\$([^$]+)\$/g, '$1');
+}
+let currentQuiz = 0;
+let currentQuestion = 0;
+let score = 0;
+let userAnswers = [];
+let autoNextTimer = null;
+const quizChips = document.querySelectorAll('.quiz-chip');
+quizChips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    quizChips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+    chip.classList.add('active'); chip.setAttribute('aria-selected','true');
+    currentQuiz = parseInt(chip.dataset.quiz);
+    resetQuizUI();
+  });
+});
+function resetQuizUI() {
+  document.getElementById('quiz-intro').style.display='block';
+  document.getElementById('quiz-question').style.display='none';
+  document.getElementById('quiz-result').style.display='none';
+  if(autoNextTimer){ clearTimeout(autoNextTimer); autoNextTimer=null; }
+}
+document.getElementById('start-quiz').addEventListener('click', startQuiz);
+document.getElementById('retry-quiz').addEventListener('click', startQuiz);
+
+function startQuiz() {
+  currentQuestion = 0; score = 0; userAnswers = [];
+  document.getElementById('quiz-intro').style.display='none';
+  document.getElementById('quiz-question').style.display='block';
+  document.getElementById('quiz-result').style.display='none';
+  const total = QUIZ_DATA[currentQuiz].questions.length;
+  document.getElementById('total-q').textContent = total;
+  showQuestion();
+}
+function showQuestion() {
+  const q = QUIZ_DATA[currentQuiz].questions[currentQuestion];
+  document.getElementById('current-q').textContent = currentQuestion+1;
+  document.getElementById('question-text').textContent = cleanMathText(q.question);
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  const feedback = document.getElementById('feedback-area');
+  feedback.style.display='none'; feedback.innerHTML='';
+  q.answerOptions.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = cleanMathText(opt.text);
+    btn.addEventListener('click', () => checkAnswer(idx));
+    container.appendChild(btn);
+  });
+  container.querySelector('button').focus();
+}
+function checkAnswer(idx) {
+  const q = QUIZ_DATA[currentQuiz].questions[currentQuestion];
+  const opts = document.querySelectorAll('#options-container .option-btn');
+  const selected = q.answerOptions[idx];
+  const correct = selected.isCorrect;
+  if (correct) score++;
+  userAnswers.push({ idx, correct });
+  opts.forEach((btn, i) => {
+    const opt = q.answerOptions[i];
+    btn.disabled = true;
+    if (opt.isCorrect) btn.classList.add('correct');
+    else if (i === idx) btn.classList.add('wrong');
+  });
+  const fb = document.getElementById('feedback-area');
+  fb.style.display='block';
+  let html = '';
+  if (q.hint) html += '<div class="hint-box"><strong>提示：</strong>' + cleanMathText(q.hint) + '</div>';
+  const isTeacher = body.dataset.mode === 'teacher';
+  if (isTeacher && selected.rationale) {
+    html += '<div class="rationale-box"><strong>詳解：</strong>' + cleanMathText(selected.rationale) + '</div>';
+  }
+  fb.innerHTML = html;
+  autoNextTimer = setTimeout(() => {
+    currentQuestion++;
+    if (currentQuestion < QUIZ_DATA[currentQuiz].questions.length) {
+      showQuestion();
+    } else {
+      showResult();
+    }
+  }, 1500);
+}
+function showResult() {
+  document.getElementById('quiz-question').style.display='none';
+  document.getElementById('quiz-result').style.display='block';
+  const total = QUIZ_DATA[currentQuiz].questions.length;
+  document.getElementById('score').textContent = score;
+  let label = '';
+  if (score === total) label = '太棒了！滿分通過！';
+  else if (score >= total*0.8) label = '表現優秀！繼續保持！';
+  else if (score >= total*0.6) label = '還不錯，可以再加油！';
+  else label = '需要多加複習，重新挑戰吧！';
+  document.getElementById('result-label').textContent = label;
+  const rc = document.getElementById('review-container');
+  rc.innerHTML = '';
+  QUIZ_DATA[currentQuiz].questions.forEach((q, i) => {
+    const ua = userAnswers[i];
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (ua.correct ? 'correct' : 'wrong');
+    let rationaleHtml = '';
+    if (body.dataset.mode === 'teacher') {
+      const rat = q.answerOptions.find(o => o.isCorrect).rationale || '';
+      rationaleHtml = '<div style="margin-top:8px; font-size:13px; color:#0d47a1; background:#e3f2fd; padding:8px; border-radius:6px;">' + cleanMathText(rat) + '</div>';
+    }
+    div.innerHTML = '<strong>第 '+(i+1)+' 題：</strong> ' + (ua.correct ? '正確' : '錯誤') + '<br><span style="color:var(--gray-600); font-size:14px;">' + cleanMathText(q.question) + '</span>' + rationaleHtml;
+    rc.appendChild(div);
+  });
+  localStorage.setItem('cockpit-quiz-'+currentQuiz, JSON.stringify({score, total, date:new Date().toISOString()}));
+}
+
+// ===== 心智圖 SVG 渲染 =====
+// 收合狀態與縮放/平移狀態提升到模組層，重繪時保留
+const mmCollapsed = new Set();
+let mmScale = 1, mmTx = 0, mmTy = 0;
+
+function renderMindmap(data) {
+  const svg = document.getElementById('mindmap-svg');
+  const wrap = document.getElementById('mindmap-wrap');
+  const ns = 'http://www.w3.org/2000/svg';
+  svg.innerHTML = '';
+  const allNodes = data.nodes || [];
+  const nodeMap = {};
+  allNodes.forEach(n => nodeMap[n.id] = n);
+
+  // parent → children 映射
+  const childrenOf = {};
+  allNodes.forEach(n => {
+    if (n.parent) {
+      (childrenOf[n.parent] = childrenOf[n.parent] || []).push(n);
+    }
+  });
+
+  // 計算「可見」節點集合：從 root 開始，遇收合節點就不再展開其子樹
+  function computeVisible() {
+    const visible = new Set();
+    const roots = allNodes.filter(n => !n.parent);
+    roots.forEach(r => { if (!visible.has(r.id)) visible.add(r.id); else return; });
+    roots.forEach(r => traverse(r));
+    function traverse(node) {
+      const kids = childrenOf[node.id] || [];
+      // 若收合，則子節點全部隱藏
+      if (mmCollapsed.has(node.id)) return;
+      kids.forEach(k => { visible.add(k.id); traverse(k); });
+    }
+    return visible;
+  }
+  const visible = computeVisible();
+
+  // 計算可見節點的層級（BFS 從 root，僅沿可見路徑）
+  const levelOf = {};
+  const rootIds = allNodes.filter(n => !n.parent).map(n => n.id);
+  let queue = rootIds.slice();
+  rootIds.forEach(id => levelOf[id] = 0);
+  while (queue.length) {
+    const id = queue.shift();
+    const lvl = levelOf[id];
+    (childrenOf[id] || []).forEach(k => {
+      if (!visible.has(k.id)) return;      // 不進收合節點的子樹
+      if (levelOf[k.id] === undefined) { levelOf[k.id] = lvl+1; queue.push(k.id); }
+    });
+  }
+
+  // 依層級分組（僅可見節點）
+  const levels = {};
+  allNodes.forEach(n => {
+    if (!visible.has(n.id)) return;
+    const lvl = levelOf[n.id] !== undefined ? levelOf[n.id] : 0;
+    if(!levels[lvl]) levels[lvl]=[];
+    levels[lvl].push(n);
+  });
+
+  // 計算佈局
+  const nodeH = 52; const gapY = 22; const gapX = 210;
+  const positions = {};
+  Object.keys(levels).sort((a,b)=>a-b).forEach(lvl => {
+    const arr = levels[lvl];
+    const totalH = arr.length*nodeH + (arr.length-1)*gapY;
+    const startY = 280 - totalH/2 + nodeH/2;
+    arr.forEach((n,i) => {
+      positions[n.id] = { x: 30 + parseInt(lvl)*gapX, y: startY + i*(nodeH+gapY) };
+    });
+  });
+
+  // 繪製連線（貝茲曲線）— 僅連線雙方都為可見節點
+  allNodes.forEach(n => {
+    if (!n.parent || !positions[n.parent] || !positions[n.id]) return;
+    const p = positions[n.parent]; const c = positions[n.id];
+    const path = document.createElementNS(ns, 'path');
+    const mx = p.x + 100; const my = p.y;
+    const cx = c.x; const cy = c.y;
+    const d = 'M '+mx+' '+my+' C '+(mx+80)+' '+my+', '+(cx-80)+' '+cy+', '+cx+' '+cy;
+    path.setAttribute('d', d);
+    path.setAttribute('stroke', 'rgba(10,165,136,0.35)');
+    path.setAttribute('stroke-width', '2.5');
+    path.setAttribute('fill', 'none');
+    svg.appendChild(path);
+  });
+
+  // 繪製節點
+  allNodes.forEach(n => {
+    if (!positions[n.id]) return;
+    const pos = positions[n.id];
+    const kids = childrenOf[n.id] || [];
+    const hasKids = kids.length > 0;
+    const isCollapsed = mmCollapsed.has(n.id);
+    const g = document.createElementNS(ns, 'g');
+    g.classList.add('mindmap-node');
+    g.style.cursor = hasKids ? 'pointer' : 'default';
+    const isRoot = !n.parent;
+    const w = isRoot ? 150 : 130; const h = nodeH;
+    const rx = isRoot ? 14 : 12;
+    const color = n.color || (isRoot ? '#0aa588' : '#e9f5f2');
+    const textColor = isRoot ? '#fff' : '#066f58';
+    const rect = document.createElementNS(ns, 'rect');
+    rect.setAttribute('x', pos.x); rect.setAttribute('y', pos.y - h/2);
+    rect.setAttribute('width', w); rect.setAttribute('height', h); rect.setAttribute('rx', rx);
+    rect.setAttribute('fill', color);
+    rect.setAttribute('stroke', isRoot ? '#088a70' : 'rgba(10,165,136,0.3)');
+    rect.setAttribute('stroke-width', isRoot ? '2' : '1');
+    g.appendChild(rect);
+    const text = document.createElementNS(ns, 'text');
+    text.setAttribute('x', pos.x + w/2); text.setAttribute('y', pos.y + 5);
+    text.setAttribute('text-anchor', 'middle'); text.setAttribute('fill', textColor);
+    text.setAttribute('font-size', isRoot ? '17' : '15'); text.setAttribute('font-weight', isRoot ? '700' : '600');
+    text.textContent = n.label;
+    g.appendChild(text);
+
+    // 有子節點時顯示收放指示（+/− 小圓角標籤）
+    if (hasKids) {
+      const toggle = document.createElementNS(ns, 'text');
+      toggle.setAttribute('x', pos.x + w - 8);
+      toggle.setAttribute('y', pos.y + 5);
+      toggle.setAttribute('text-anchor', 'middle');
+      toggle.setAttribute('fill', isRoot ? '#fff' : '#0aa588');
+      toggle.setAttribute('font-size', '18');
+      toggle.setAttribute('font-weight', '800');
+      toggle.textContent = isCollapsed ? '+' : '−';
+      g.appendChild(toggle);
+    }
+
+    // 點擊收放（僅有子節點時）
+    if (hasKids) {
+      g.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (mmCollapsed.has(n.id)) mmCollapsed.delete(n.id);
+        else mmCollapsed.add(n.id);
+        renderMindmap(data);   // 重繪
+      });
+    }
+
+    svg.appendChild(g);
+  });
+
+  // 設定 viewBox
+  let minX=Infinity, minY=Infinity, maxX=-Infinity, maxY=-Infinity;
+  allNodes.forEach(n => {
+    if (!positions[n.id]) return;
+    const p = positions[n.id];
+    minX = Math.min(minX, p.x); minY = Math.min(minY, p.y-nodeH/2);
+    maxX = Math.max(maxX, p.x+170); maxY = Math.max(maxY, p.y+nodeH/2);
+  });
+  if (minX === Infinity) { minX = 30; minY = 0; maxX = 400; maxY = 200; }
+  const pad = 40;
+  svg.setAttribute('viewBox', (minX-pad)+' '+(minY-pad)+' '+(maxX-minX+pad*2)+' '+(maxY-minY+pad*2));
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+
+  // 縮放與平移（單一 transform group；狀態來自模組變數，重繪時保留）
+  const transformGroup = document.createElementNS(ns, 'g');
+  svg.appendChild(transformGroup);
+  function applyTransform() {
+    transformGroup.setAttribute('transform', 'translate('+mmTx+','+mmTy+') scale('+mmScale+')');
+  }
+  while(svg.firstChild && svg.firstChild !== transformGroup) {
+    transformGroup.appendChild(svg.firstChild);
+  }
+  applyTransform();
+
+  if (!renderMindmap._wired) {
+    renderMindmap._wired = true;
+    wrap.addEventListener('wheel', e => {
+      e.preventDefault();
+      const delta = e.deltaY > 0 ? 0.9 : 1.1;
+      // 以滑鼠位置為縮放中心
+      const rect = wrap.getBoundingClientRect();
+      const mx = e.clientX - rect.left - wrap.clientWidth/2;
+      const my = e.clientY - rect.top - wrap.clientHeight/2;
+      const newScale = Math.max(0.4, Math.min(2.5, mmScale*delta));
+      const ratio = newScale / mmScale;
+      mmTx = mx - (mx - mmTx) * ratio;
+      mmTy = my - (my - mmTy) * ratio;
+      mmScale = newScale;
+      applyTransform();
+    }, {passive:false});
+    let panning = false, startX, startY;
+    wrap.addEventListener('mousedown', e => {
+      panning = true; startX = e.clientX - mmTx; startY = e.clientY - mmTy; wrap.style.cursor='grabbing';
+    });
+    window.addEventListener('mousemove', e => {
+      if(!panning) return;
+      mmTx = e.clientX - startX; mmTy = e.clientY - startY;
+      applyTransform();
+    });
+    window.addEventListener('mouseup', () => { panning=false; wrap.style.cursor='grab'; });
+  }
+}
+renderMindmap(MINDMAP_DATA);
+})();
+</script>
+</body>
+</html>
